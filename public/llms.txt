@@ -23,7 +23,7 @@
 - [In-house Payment System · Toss & PayPal](https://mmyonaa.github.io/#/project/apoc-payment) — 2024.01 – 2025.05. Integrated Toss and PayPal payment modules and designed/built one-time and recurring subscription payments, plan up/downgrades, and an auto-renewal batch.
 - [undefined](https://mmyonaa.github.io/#/project/blog-mcp) — 2026.07 –. undefined Live: https://mmyonaa.github.io/blog/ Repo: https://github.com/mmyonaa/blog
 - [undefined](https://mmyonaa.github.io/#/project/daily-quiz) — 2026.08 –. undefined Live: https://mmyonaa.github.io/quiz/ Repo: https://github.com/mmyonaa/quiz
-- [undefined](https://mmyonaa.github.io/#/project/jb-front) — 2026.09.10 – 09.20. undefined Live: https://jb-front.kaameo12.workers.dev/ Repo: https://github.com/wanted-hackathon-2026/jb-front
+- [undefined](https://mmyonaa.github.io/#/project/jb-front) — 2026.09.10 – 09.20. undefined Repo: https://github.com/wanted-hackathon-2026/jb-front
 - [Portfolio Site](https://mmyonaa.github.io/#/project/portfolio) — 2026.07 – 2026.09. My personal portfolio site — planned, designed, built, and deployed myself. The code and full work history are public. Repo: https://github.com/mmyonaa/mmyonaa.github.io
 
 ## Notes
