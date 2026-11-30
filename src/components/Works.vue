@@ -40,10 +40,12 @@ const dotTop = computed(() => (total.value > 1 ? (active.value / (total.value - 
 const activeProject = computed(() => featuredProjects.value[active.value])
 
 const activeTitle = computed(() => splitTitle(activeProject.value.title))
+// 마지막 패널 뒤에 남은 수를 보여 줘, 랜딩의 몇 개가 전부로 읽히지 않게 한다
+const moreCount = computed(() => allCount.value - total.value)
 const t = computed(() =>
   locale.value === 'ko'
-    ? { all: `전체 ${allCount.value}개 프로젝트 보기`, live: '운영 중' }
-    : { all: `See all ${allCount.value} projects`, live: 'Live' },
+    ? { all: `전체 ${allCount.value}개 프로젝트 보기`, more: `나머지 ${moreCount.value}개 프로젝트 더 보기`, live: '운영 중' }
+    : { all: `See all ${allCount.value} projects`, more: `See ${moreCount.value} more projects`, live: 'Live' },
 )
 </script>
 
@@ -119,6 +121,10 @@ const t = computed(() =>
             </ul>
           </div>
         </article>
+
+        <a v-if="moreCount > 0" class="works__more" href="#/archive">
+          {{ t.more }} <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>

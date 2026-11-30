@@ -165,6 +165,34 @@ a.rail__name:hover {
   padding: 24vh 0;
 }
 
+/* 마지막 패널 뒤 '나머지 더 보기' — 상단 링크보다 눈에 띄는 주 진입점 */
+.works__more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.works__more span {
+  color: var(--gold);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.works__more:hover {
+  border-color: var(--gold);
+}
+
+.works__more:hover span {
+  transform: translateX(3px);
+}
+
 .panel {
   opacity: 0.35;
   transform: translateY(8px);
