@@ -67,6 +67,12 @@ export const siteKo: SiteText = {
     ],
     activities: [
       {
+        period: '2026.11',
+        title: '협력 제안 프레젠테이션',
+        shortLabel: '협력 제안 발표',
+        body: '국내 IT 서비스 기업을 대상으로 회사와 SIEM 보안 관제·네트워크 운영 플랫폼을 소개하고 협력 방안을 제안하는 발표를 진행했습니다 (2026.11.18). 제품 구성과 데이터 보호 설계, 비즈니스 모델과 적용 영역을 담은 발표 자료를 직접 만들었고, 발표에서 상영한 제품 소개·데모 영상은 AI에 프롬프트를 직접 설계해 제작했습니다.',
+      },
+      {
         period: '2026.05 – 07',
         title: '고객사 대상 제품 프레젠테이션',
         shortLabel: '고객사 제품 발표',
@@ -166,6 +172,12 @@ export const siteEn: SiteText = {
       },
     ],
     activities: [
+      {
+        period: '2026.11',
+        title: 'Partnership Proposal Presentation',
+        shortLabel: 'Partnership pitch',
+        body: 'Presented the company and its SIEM security-operations and network-operations platform to a Korean IT services company and proposed a partnership (Nov 18, 2026). I authored the deck — covering the product lineup, data-protection design, business models, and areas of application — and produced the product introduction and demo videos shown in the talk with generative AI, writing the prompts myself.',
+      },
       {
         period: '2026.05 – 07',
         title: 'Client Product Presentations',
