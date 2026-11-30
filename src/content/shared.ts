@@ -252,6 +252,20 @@ const projectBase: ProjectBase[] = [
     themedImages: true,
   },
   {
+    slug: 'ai-workspace',
+    live: true,
+    period: '2026.08 –',
+    tags: ['Claude Code', 'Agent Skills', 'Hooks', 'MCP', 'Bash', 'Python'],
+    link: '',
+    company: '',
+    repo: '',
+    // 저장소는 비공개 — 같은 방식을 적용한 공개 저장소의 설정 폴더를 링크한다
+    related: [
+      { label: 'blog · .claude', url: 'https://github.com/mmyonaa/blog/tree/main/.claude' },
+      { label: 'quiz · .claude', url: 'https://github.com/mmyonaa/quiz/tree/main/.claude' },
+    ],
+  },
+  {
     slug: 'jb-front',
     period: '2026.09.10 – 09.20',
     tags: ['Vue 3', 'TypeScript', 'Pinia', 'Vue Router', 'Tailwind CSS v4', 'Vite', 'Kakao Maps SDK', 'Cloudflare Workers'],

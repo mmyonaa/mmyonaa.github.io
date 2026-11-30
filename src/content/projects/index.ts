@@ -14,6 +14,7 @@ import * as esimKiosk from './esim-kiosk'
 import * as esimService from './esim-service'
 import * as blogMcp from './blog-mcp'
 import * as dailyQuiz from './daily-quiz'
+import * as aiWorkspace from './ai-workspace'
 import * as jbFront from './jb-front'
 import * as portfolio from './portfolio'
 
@@ -31,6 +32,7 @@ const modules: Record<string, { ko: ProjectText; en: ProjectText }> = {
   'esim-service': esimService,
   'blog-mcp': blogMcp,
   'daily-quiz': dailyQuiz,
+  'ai-workspace': aiWorkspace,
   'jb-front': jbFront,
   portfolio,
 }

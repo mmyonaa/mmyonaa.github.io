@@ -45,7 +45,14 @@ const num = computed(() => String(idx.value + 1).padStart(2, '0'))
 const totalLabel = computed(() => String(projects.value.length).padStart(2, '0'))
 const hasLinks = computed(
   () =>
-    !!(props.project.link || props.project.repo || props.project.apiDocs || props.project.board || props.project.releases),
+    !!(
+      props.project.link ||
+      props.project.repo ||
+      props.project.apiDocs ||
+      props.project.board ||
+      props.project.releases ||
+      props.project.related?.length
+    ),
 )
 
 // 세로로 긴 기기 목업(키오스크·폰)은 좌측 미디어만으로도 우측 본문만큼 길다.
@@ -135,6 +142,9 @@ const systemMap = computed(() =>
                 <a v-if="project.apiDocs" :href="project.apiDocs" target="_blank" rel="noreferrer">API Docs ↗</a>
                 <a v-if="project.board" :href="project.board" target="_blank" rel="noreferrer">Project board ↗</a>
                 <a v-if="project.releases" :href="project.releases" target="_blank" rel="noreferrer">Releases ↗</a>
+                <a v-for="r in project.related" :key="r.url" :href="r.url" target="_blank" rel="noreferrer">
+                  {{ r.label }} ↗
+                </a>
               </div>
             </div>
           </div>
