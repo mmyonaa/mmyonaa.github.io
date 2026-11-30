@@ -21,6 +21,26 @@
 - 이미지는 webp 로 `public/projects/` 에 두고 **`node scripts/image-dims.mjs` 를 다시 돌린다** —
   `<img width/height>` 가 이 표에서 나온다. 서체를 바꾸면 `node scripts/fetch-fonts.mjs`
 
+## 문서별 원본 위치
+
+경력 문서는 이 레포와 private 레포 `~/claude-shared/career/` 에 나뉘어 있다.
+**공개되는 것은 이 레포, 비공개로 둘 것은 claude-shared** 가 기준이다. 고칠 때는 원본을 고치고
+산출물을 다시 뽑는다.
+
+| 문서 | 원본 | 산출물 |
+|---|---|---|
+| 사실·수치(기간·지표·발표 등) | claude-shared `career/ledger.md` — 모든 문서의 근거 | — |
+| 사이트 | 이 레포 `src/content/` | 배포 사이트 |
+| 포트폴리오 PDF | 이 레포 `src/content/` (사이트와 같은 데이터) | `public/portfolio-*.pdf` (gitignore · 로컬 전용) |
+| 이력서 | claude-shared `career/documents/resume-*.html` | `public/resume-*.pdf` — 사이트가 링크하므로 **커밋한다** |
+| 잡코리아 등 상시 프로필 | claude-shared `career/profiles/<플랫폼>.md` (`---` 위가 게시 본문) | 각 플랫폼에 직접 붙여 넣기 |
+| 지원 제출본 | claude-shared `career/archive/<YYYY-MM-회사>/` — 낸 그대로 보관, 고치지 않는다 | — |
+
+- 이력서는 원본과 PDF 가 다른 레포라 **한 번 고치면 두 레포에 커밋이 생긴다.**
+  `pnpm resume:pdf` 가 claude-shared 의 HTML 을 읽는다(위치가 다르면 `CAREER_DOCS_DIR`).
+- 사실이 바뀌면 사이트·이력서·포트폴리오 PDF·프로필을 함께 맞춘다 — 같은 사실을 말해야 한다.
+- `apply/` 는 회사별 지원 작업 파일이다. 그 안의 `경력-레퍼런스.md` 는 대장으로 합쳐졌으니 대장을 본다.
+
 ## 함정
 
 - **제목 구분자는 앞뒤 공백이 있어야 한다.** 제목은 `이름 · 부제` 로 쓰고 `src/title.ts`
