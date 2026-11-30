@@ -254,6 +254,13 @@ const projectBase: ProjectBase[] = [
   {
     slug: 'ai-workspace',
     live: true,
+    // 화면 대신 작업 흐름·토큰 구성을 그린 그림 — 다크 기본, '-light'·'-en' 변형
+    images: [
+      '/projects/ai-workspace/ai-workspace-cycle.webp',
+      '/projects/ai-workspace/ai-workspace-tokens.webp',
+    ],
+    themedImages: true,
+    localizedImages: true,
     period: '2026.08 –',
     tags: ['Claude Code', 'Agent Skills', 'Hooks', 'MCP', 'Bash', 'Python'],
     link: '',

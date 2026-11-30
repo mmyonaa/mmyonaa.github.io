@@ -1,5 +1,13 @@
 // 이미지 고유 크기 [width, height] — scripts/image-dims.mjs 가 생성. 직접 고치지 않는다.
 export const imageDims: Record<string, [number, number]> = {
+  '/projects/ai-workspace/ai-workspace-cycle-en-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-cycle-en.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-cycle-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-cycle.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-tokens-en-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-tokens-en.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-tokens-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-tokens.webp': [1600, 1100],
   '/projects/apoc-platform/apoc-home.webp': [1600, 1100],
   '/projects/apoc-studio/apoc-studio-qa-canvas.webp': [760, 513],
   '/projects/apoc-studio/apoc-studio-qa-layer-scroll.webp': [633, 760],

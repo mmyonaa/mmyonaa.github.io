@@ -110,6 +110,7 @@ export interface Project {
   related?: { label: string; url: string }[] // 그 밖의 관련 링크 — 저장소가 비공개일 때 같은 방식을 쓴 공개 저장소 등. Links 블록에 표시
   images?: string[] // 상세 페이지 히어로에 슬라이드로 표시되는 스크린샷 경로
   themedImages?: boolean // images 가 다크 기본 + '-light' 변형 쌍으로 존재 — 사이트 테마에 맞춰 스왑
+  localizedImages?: boolean // images 가 글자가 든 그림이라 영문 '-en' 변형이 함께 존재 — 로케일에 맞춰 스왑
   imageFrame?: 'kiosk' | 'tablet' | 'phone' // 스크린샷을 기기 목업 프레임으로 표시 (kiosk: 세로 9:16, tablet: 가로 16:9, phone: 세로 3:5)
   imageNote?: string // 슬라이더 아래 한 줄 캡션 — 화면 속 콘텐츠의 저작·기여 범위 명시용
   overview?: string[] // 상세 페이지 Overview 문단 (포트폴리오용 상세 설명)

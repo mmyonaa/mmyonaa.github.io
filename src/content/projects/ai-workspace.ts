@@ -12,7 +12,7 @@ export const ko: ProjectText = {
   title: 'AI 작업 환경 · 반복 지시를 스킬과 규칙으로',
   description:
     'AI 코딩 도구(Claude Code)를 기본 설정으로 쓰지 않고, 반복해서 지시하던 절차와 규칙을 스킬과 공통 규칙으로 정리해 적은 지시와 적은 토큰으로 일하도록 맞춘 작업 환경입니다. 2026년 8월부터 매일 쓰면서 고치고 있습니다.',
-  mediaNote: '개인 설정과 업무 맥락이 포함된 저장소라 화면은 비공개합니다.',
+  imageNote: '저장소가 비공개라 화면 대신 작업 흐름과 토큰 구성을 그림으로 옮겼습니다.',
   overview: [
     '업무와 개인 프로젝트에서 AI 코딩 도구를 매일 씁니다. 쓰다 보니 세 가지 비용이 보였습니다. 세션마다 같은 지시를 반복하고, 세션이 바뀌면 맥락을 다시 설명하고, 쓰지 않는 도구의 설명이 매번 컨텍스트를 차지했습니다. 이 셋을 줄이려고 작업 방식을 스킬과 규칙으로 옮기고, 세션이 시작할 때 드는 토큰을 재서 관리합니다.',
     '개인 설정과 업무 맥락이 섞여 있어 저장소는 비공개입니다. 같은 방식을 적용한 공개 저장소의 설정은 링크에서 볼 수 있습니다.',
@@ -58,7 +58,7 @@ export const en: ProjectText = {
   title: 'AI Working Environment · Repeated Instructions as Skills and Rules',
   description:
     'Rather than using an AI coding tool (Claude Code) with its defaults, I turned the procedures and rules I kept repeating into skills and shared rules, so the work takes fewer instructions and fewer tokens. In daily use and under revision since August 2026.',
-  mediaNote: 'The repository holds personal settings and work context, so screens are not shown.',
+  imageNote: 'The repository is private, so these diagrams of the work cycle and token breakdown stand in for screens.',
   overview: [
     'I use an AI coding tool every day, at work and on personal projects. Three costs became visible along the way: repeating the same instructions in every session, re-explaining context whenever a session changed, and descriptions of tools I was not using taking up context every time. To cut all three, I moved my working method into skills and rules, and I measure and manage the tokens a session spends at startup.',
     'The repository mixes personal settings with work context, so it stays private. The links show the settings of public repositories that follow the same approach.',

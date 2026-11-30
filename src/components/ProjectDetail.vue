@@ -15,7 +15,13 @@ import { openLightbox } from '../lightbox'
 
 const props = defineProps<{ project: Project }>()
 
-const images = computed(() => props.project.images ?? [])
+// 글자가 든 그림(localizedImages)은 영문 로케일에서 '-en' 변형을 쓴다 — 테마 변형은 슬라이더가 그 뒤에 붙인다
+const images = computed(() => {
+  const list = props.project.images ?? []
+  return props.project.localizedImages && locale.value === 'en'
+    ? list.map((src) => src.replace(/(\.\w+)$/, '-en$1'))
+    : list
+})
 
 // 다이어그램: base = 한국어·다크. 영어면 '-en', 라이트 테마면 '-light' 변형 사용
 function archSrc(src: string) {
