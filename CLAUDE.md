@@ -20,6 +20,8 @@
 - 사이트 텍스트(소개·타임라인) → `src/content/site.ts`
 - 이미지는 webp 로 `public/projects/` 에 두고 **`node scripts/image-dims.mjs` 를 다시 돌린다** —
   `<img width/height>` 가 이 표에서 나온다. 서체를 바꾸면 `node scripts/fetch-fonts.mjs`
+- 손으로 그린 그림(`ai-workspace` 의 작업 흐름·토큰 구성)은 `scripts/diagrams/*.html` 이 원본이다.
+  글자·수치는 거기서 고치고 `node scripts/build-diagrams.mjs` 로 국문·영문 × 다크·라이트 4벌을 다시 뽑는다
 
 ## 문서별 원본 위치
 

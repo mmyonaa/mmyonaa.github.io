@@ -76,7 +76,7 @@ portfolio/
 │  └─ styles/                # 컴포넌트별 추출 CSS
 ├─ public/projects/          # 프로젝트 스크린샷·아키텍처 다이어그램(webp)
 ├─ public/fonts/             # 서체 woff2
-└─ scripts/                  # PDF 빌드 · fetch-fonts · image-dims
+└─ scripts/                  # PDF 빌드 · fetch-fonts · image-dims · build-diagrams(그림 원본은 diagrams/)
 ```
 
 ## ✏️ 콘텐츠 수정
