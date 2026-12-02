@@ -40,6 +40,10 @@ export const ko: ProjectText = {
     {
       "title": "외부 연동 · 풀스택 개발",
       "body": "여러 eSIM 공급사 API와 연동해 외부 주문을 조회·처리하고, Koa · PostgreSQL 미들웨어에서 정산·주문·회원 도메인의 컨트롤러·서비스·레포지토리·엔티티를 함께 개발했습니다. lz-string으로 대량 응답을 압축하고 Sentry로 프론트 에러를 수집했습니다."
+    },
+    {
+      "title": "외부 업체용 연동·운영 가이드",
+      "body": "외부 업체가 시스템을 직접 운영할 수 있도록 관리자 상품 일괄 등록 매뉴얼과 키오스크 연동·운영 가이드를 작성해 전달했습니다. 가이드에는 운영기기 등록 시 발급되는 API Key와 만료 제약, QR 코드로 키오스크 기기를 운영기기에 연동하는 절차, 기기별 결제 통화·기본 언어 설정, 공장 초기화·기기 교체 시의 재연동 조건을 담았고, 이후에도 업체 담당자와 이메일로 요청과 이슈를 주고받았습니다."
     }
   ]
 }
@@ -87,6 +91,10 @@ export const en: ProjectText = {
     {
       title: 'External integration & full-stack work',
       body: 'Integrated with several eSIM supplier APIs to fetch and process external orders, and built the controllers, services, repositories, and entities for the settlement/order/member domains in the Koa/PostgreSQL middleware. Large responses are compressed with lz-string, and frontend errors are captured with Sentry.',
+    },
+    {
+      title: 'Integration and operations guides for a partner',
+      body: 'So a partner company could run the system themselves, I wrote a bulk product-upload manual for the admin and a kiosk integration and operations guide covering API key issuance and expiry, pairing a kiosk device to its registered unit by QR code, per-device payment currency and default language, and when re-pairing is needed after a factory reset or device swap. I kept working through requests and issues with their contact by email.',
     },
   ],
 }
