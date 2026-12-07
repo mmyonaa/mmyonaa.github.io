@@ -60,7 +60,7 @@ export const siteKo: SiteText = {
       },
       {
         period: '2023.07 – 2025.09',
-        title: '팜피 주식회사 · 프론트엔드 · 풀스택 개발자',
+        title: '팜피 주식회사 · 풀스택 개발자',
         shortLabel: '팜피',
         body: 'eSIM 판매 플랫폼(서비스·키오스크·어드민·공유 미들웨어)에 핵심 개발자로 참여해 다중 PG 결제·RBAC 정산·eSIM 발급과 키오스크 하드웨어 연동까지 맡고 일본 현지 운영을 대응했습니다. 자사 SaaS 저작도구 apoc의 플랫폼 리뉴얼·결제 시스템·태블릿 대응을 담당했고, 국립생태원 참여 인증제 콘텐츠·관리 시스템은 1인으로 개발했습니다.',
       },
@@ -166,7 +166,7 @@ export const siteEn: SiteText = {
       },
       {
         period: '2023.07 – 2025.09',
-        title: 'Famppy Inc. · Frontend & Full-stack Developer',
+        title: 'Famppy Inc. · Full-stack Developer',
         shortLabel: 'Famppy',
         body: 'A key developer on the eSIM sales platform (service, kiosk, admin, shared middleware) — multi-gateway payments, RBAC and settlement, eSIM issuance, kiosk hardware integration, and live operations on-site in Japan. I also owned the platform renewal, payment system, and tablet support for apoc, our in-house SaaS authoring tool, and solo-built the National Institute of Ecology participation-certification service and its admin.',
       },
