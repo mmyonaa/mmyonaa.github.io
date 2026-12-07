@@ -11,8 +11,9 @@
 
 
 /* ---------- layout ---------- */
-.detail__wrap {
-  max-width: 1080px;
+/* 제목 크기·본문 폭은 아카이브(.archive__wrap · .archive__title)와 같게 둔다 */
+.about-detail .detail__wrap {
+  max-width: 1180px;
   margin: 0 auto;
   padding: 70px 40px 120px;
 }
@@ -20,8 +21,8 @@
 .about-detail__title {
   margin: 14px 0 0;
   font-weight: 500;
-  font-size: clamp(2.6rem, 8vw, 5.6rem);
-  line-height: 0.98;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
 

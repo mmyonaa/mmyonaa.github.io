@@ -28,7 +28,7 @@ export const ko: ProjectText = {
     },
     {
       "title": "분석 근거 수집과 LLM 추론 분리",
-      "body": "Triage가 우선순위에 따라 실행 범위를 정하고, 코드 기반 IOC·MITRE·Network 에이전트가 병렬로 근거를 수집합니다. SecurityIntel은 추가 판단이 필요할 때만 실행하며, 마지막에 Correlation이 결과를 종합합니다. kill-chain 그래프·위협 점수·신뢰도의 출력 형식을 zod로 정의·검증해 웹과 리포트에서 활용하도록 했습니다."
+      "body": "Triage가 우선순위에 따라 실행 범위를 정하고, 코드 기반 IOC·MITRE·Network 에이전트가 병렬로 근거를 수집합니다. Triage는 위협 인텔에 매칭되면 LLM 없이 코드로 즉시 판정하고, 그렇지 않으면 위협 인텔·엔드포인트·파일 평판·서명·유사 인시던트 조회 도구 5종 중 필요한 것을 LLM이 골라 호출합니다(Tool Use · 최대 5단계). 판정은 zod 스키마로 형식을 강제해 받고, 해석에 실패하면 판정 보류로 돌아갑니다. SecurityIntel은 추가 판단이 필요할 때만 실행해 보안 권고문을 검색하고 본문에서 IOC를 추출해 위협 인텔 DB에 적재하며, 마지막에 Correlation이 결과를 종합합니다. kill-chain 그래프·위협 점수·신뢰도의 출력 형식을 zod로 정의·검증해 웹과 리포트에서 활용하도록 했습니다."
     },
     {
       "title": "진행 상황 스트리밍과 수동 재분석",
@@ -86,7 +86,7 @@ export const en: ProjectText = {
     },
     {
       "title": "Multi-agent analysis pipeline (8 role-specific agents)",
-      "body": "The pipeline is split across role-specific agents to spend LLM calls only where they matter. Triage classifies each incident and assigns a priority that gates what runs next; stage 1 runs code-based agents (IOC, MITRE, Network) in parallel (Promise.allSettled) to gather grounding evidence at zero LLM cost. The LLM-backed SecurityIntel agent runs conditionally only when the verdict is still open (skipped on an IOC match, a trusted allow-list hit, or low priority), and Correlation synthesis runs once at the end. Structured output via generateObject (zod) is likewise a deliberate choice — downstream screens and reports consume results without parsing."
+      "body": "The pipeline is split across role-specific agents to spend LLM calls only where they matter. Triage classifies each incident and assigns a priority that gates what runs next; stage 1 runs code-based agents (IOC, MITRE, Network) in parallel (Promise.allSettled) to gather grounding evidence at zero LLM cost. The LLM-backed SecurityIntel agent runs conditionally only when the verdict is still open (skipped on an IOC match, a trusted allow-list hit, or low priority), and Correlation synthesis runs once at the end. Triage itself settles a threat-intel match in code with no LLM call; otherwise the LLM picks from five lookup tools (threat intel, endpoint context, file reputation, signatures, similar incidents) over up to five steps, and its verdict comes back as zod-enforced structured output that falls back to a pending verdict if it fails to parse. SecurityIntel searches security advisories, extracts IOCs from the page text, and upserts them into the threat-intel DB. Structured output via generateObject (zod) is likewise a deliberate choice — downstream screens and reports consume results without parsing."
     },
     {
       "title": "SSE streaming & manual re-analysis",
