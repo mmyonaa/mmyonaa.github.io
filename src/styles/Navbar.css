@@ -63,11 +63,13 @@
   transition: width 0.25s ease;
 }
 
-.nav__links a:hover {
+.nav__links a:hover,
+.nav__links a[aria-current='page'] {
   color: var(--text);
 }
 
-.nav__links a:hover::after {
+.nav__links a:hover::after,
+.nav__links a[aria-current='page']::after {
   width: 100%;
 }
 

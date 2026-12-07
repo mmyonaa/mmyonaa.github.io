@@ -2,6 +2,7 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  padding-top: 80px; /* 랜딩 헤더는 fixed 라 흐름에서 자리를 차지하지 않는다 — 하위 페이지 헤더 높이만큼 비운다 */
 }
 
 

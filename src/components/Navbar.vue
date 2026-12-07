@@ -6,6 +6,8 @@ import { openCommand, cmdKLabel } from '../command'
 import ThemeToggle from './ThemeToggle.vue'
 import LanguageToggle from './LanguageToggle.vue'
 
+const props = defineProps<{ current?: string }>()
+
 const links = [
   { href: '#/about', label: 'About me' },
   { href: '#works', label: 'Works' },
@@ -48,6 +50,7 @@ onUnmounted(() => {
             v-for="l in links"
             :key="l.href"
             :href="l.href"
+            :aria-current="l.href === props.current ? 'page' : undefined"
             :target="l.external ? '_blank' : undefined"
             :rel="l.external ? 'noreferrer' : undefined"
             @click="closeMenu"

@@ -153,7 +153,8 @@ onUnmounted(() => {
   <Lightbox />
   <CommandPalette />
   <BootIntro />
-  <Navbar v-if="isHome" />
+  <!-- About 은 메뉴의 한 칸이라 랜딩과 같은 헤더를 쓴다(현재 위치 표시) -->
+  <Navbar v-if="isHome || isAbout" :current="isAbout ? '#/about' : ''" />
   <SubBar v-else :back="backTo" />
   <main id="main" tabindex="-1">
     <ProjectDetail v-if="project" :key="project.slug" :project="project" @vue:mounted="onSubpageMounted" />
