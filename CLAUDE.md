@@ -55,7 +55,7 @@
 - **`public/projects/nie/` 는 통째로 gitignore 고 파일별 `!` 예외만 추적된다.** 새 파일을 넣으면
   `.gitignore` 에 예외를 더해야 배포에 실린다.
 - **`public/portfolio-*.pdf` 는 gitignore 라 사이트에서 링크하지 않는다.**
-- **`apply/` · `4service/` 는 git 에 없다**(로컬 전용 지원 서류·자료). 러너에서도 유효해야
+- **`apply/` 는 git 에 없다**(로컬 전용 지원 작업 파일). 러너에서도 유효해야
   하는 내용은 여기 두지 않는다.
 - PDF 산출물은 `pnpm portfolio:pdf` · `pnpm resume:pdf` (`scripts/build-*.mjs`).
   인쇄 레이아웃은 화면과 따로 논다 — 이력서 쪽은 쪽수(국문 3쪽)가 기준선이다.
