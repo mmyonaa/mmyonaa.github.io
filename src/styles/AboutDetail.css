@@ -78,6 +78,17 @@
   top: 110px;
 }
 
+/* 사진 배경이 흰색이라 어두운 테마에서 뜨지 않게 가는 테두리를 둔다 */
+.about-detail__photo {
+  display: block;
+  width: 180px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
 .side__block {
   display: flex;
   flex-direction: column;
@@ -320,6 +331,10 @@
 
   .about-detail__side {
     position: static;
+  }
+
+  .about-detail__photo {
+    width: 120px;
   }
 
   .about-detail__principles {

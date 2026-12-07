@@ -28,6 +28,15 @@ const languages = computed(() => aboutDetail.value.languages)
         </div>
 
         <aside class="about-detail__side reveal">
+          <img
+            class="about-detail__photo"
+            src="/profile.webp"
+            width="400"
+            height="500"
+            :alt="profile.fullName"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="side__block">
             <span class="side__label">In short</span>
             <p class="about-detail__short">{{ about.paragraphs[0] }}</p>
