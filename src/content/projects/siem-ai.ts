@@ -12,7 +12,7 @@ export const ko: ProjectText = {
   "title": "SIEM AI 분석 서버 · 보안 인시던트 자동 분석",
   "description": "보안 인시던트를 자동 분석하고 관제 화면에 결과를 전달하는 Fastify 기반 AI 서버입니다.",
   "mediaNote": "출시 전 제품으로 화면은 비공개합니다.",
-  "presentationNote": "고객사를 대상으로 SIEM 솔루션을 소개한 발표 자료입니다. 제품 개요와 핵심 기능, 도입 효과를 중심으로 구성했고, 국내 고객에게는 한국어로 해외 고객에게는 영문으로 직접 발표와 데모·질의응답까지 진행했습니다. 위협 탐지 → AI 자동 분석 → 호스트 격리 대응 → 다국어 리포트 생성으로 이어지는 end-to-end 데모 시나리오를 직접 구성해 제품의 실제 운영 흐름을 보여줬습니다.",
+  "presentationNote": "고객사를 대상으로 SIEM 솔루션을 소개한 발표 자료입니다. 제품 개요와 핵심 기능, 도입 효과를 중심으로 구성했고, 국·영문 발표와 데모·질의응답을 직접 진행했습니다. 위협 탐지 → AI 자동 분석 → 호스트 격리 대응 → 다국어 리포트 생성으로 이어지는 end-to-end 데모 시나리오를 직접 구성해 제품의 실제 운영 흐름을 보여줬습니다.",
   "overview": [
     "SIEM 보안 플랫폼에서 오케스트레이터·LLM 게이트웨이·테넌트별 모델 관리를 단독 설계·개발했습니다. 다른 구성원이 수집·정규화한 여러 보안 벤더의 보안 이벤트 데이터를 받아 분석하며, 고객사 데모에도 이 데이터를 활용했습니다."
   ],
@@ -48,7 +48,7 @@ export const ko: ProjectText = {
     },
     {
       "title": "보안 벤더 데이터 기반 데모 · 제품 발표",
-      "body": "여러 보안 벤더의 보안 이벤트 데이터로 탐지 → AI 분석 → 대응 → 리포트 생성으로 이어지는 데모를 구성했습니다. 고객사·협력사 대상 제품 발표를 4회(한국어 3회·영문 1회) 진행하며 기능 설명과 질의응답을 맡았고, 고객사 발표에서는 시연까지 진행했습니다."
+      "body": "여러 보안 벤더의 보안 이벤트 데이터로 탐지 → AI 분석 → 대응 → 리포트 생성으로 이어지는 데모를 구성했습니다. 고객사·협력사 대상 제품 발표를 국·영문으로 4회 진행하며 발표 자료 제작과 시연, 질의응답을 맡았습니다."
     }
   ]
 }
@@ -65,7 +65,7 @@ export const en: ProjectText = {
   "title": "SIEM AI Analysis Server · Automated Incident Analysis",
   "description": "A Fastify AI server for SIEM security incident analysis. I built the analysis pipeline on data from a separately developed ingestion and normalization layer, independently developing the orchestrator, LiteLLM gateway, and tenant model management.",
   "mediaNote": "Screens are withheld for this pre-release product.",
-  "presentationNote": "Slides from presentations introducing the SIEM solution to enterprise clients. Structured around the product overview, core capabilities, and business value, I delivered the presentations, demos, and Q&A myself — in Korean for domestic clients and in English for overseas clients. I designed an end-to-end demo scenario — threat detection → automated AI analysis → host isolation response → multilingual report generation — to show the product’s real operational flow.",
+  "presentationNote": "Slides from presentations introducing the SIEM solution to enterprise clients. Structured around the product overview, core capabilities, and business value, I delivered the presentations, demos, and Q&A myself in Korean and English. I designed an end-to-end demo scenario — threat detection → automated AI analysis → host isolation response → multilingual report generation — to show the product’s real operational flow.",
   "overview": [
     "The AI server of a SIEM platform developed by a team of no more than ten people. I independently designed and developed the multi-agent orchestrator, LiteLLM gateway, and multi-tenant model management.",
     "Input consists of security event data collected from multiple vendors such as CrowdStrike, SentinelOne, and Cortex. Other team members developed OCSF normalization, Kafka ingestion, and OpenSearch indexing. I built the analysis pipeline consuming that data via Redis jobs and conducted client demonstrations using that data.",
@@ -106,7 +106,7 @@ export const en: ProjectText = {
     },
     {
       "title": "Demos and product presentations on multi-vendor data",
-      "body": "Designed a demonstration from threat detection through AI analysis and response to report generation using security event data from multiple vendors. Delivered four presentations to customers and partners—three in Korean and one in English—covering the walkthrough and Q&A, with live demos in the customer sessions."
+      "body": "Designed a demonstration from threat detection through AI analysis and response to report generation using security event data from multiple vendors. Gave four product presentations to customers and partners in Korean and English, preparing the decks and handling the demos and Q&A."
     }
   ]
 }
