@@ -11,10 +11,22 @@ const languages = computed(() => aboutDetail.value.languages)
   <article class="about-detail">
     <div class="detail__wrap">
       <p class="eyebrow reveal">( About me )</p>
-      <h1 class="about-detail__title reveal">{{ profile.fullName }}</h1>
-      <p class="about-detail__role reveal">{{ profile.role }} · {{ profile.location }}</p>
-
-      <p class="about-detail__intro reveal">{{ aboutDetail.intro }}</p>
+      <!-- 사진은 이름 줄에 윗선을 맞추고, 아래 본문·사이드와 같은 열 비율을 쓴다 -->
+      <div class="about-detail__head">
+        <div>
+          <h1 class="about-detail__title reveal">{{ profile.fullName }}</h1>
+          <p class="about-detail__role reveal">{{ profile.role }} · {{ profile.location }}</p>
+          <p class="about-detail__intro reveal">{{ aboutDetail.intro }}</p>
+        </div>
+        <img
+          class="about-detail__photo reveal"
+          src="/profile.webp"
+          width="400"
+          height="500"
+          :alt="profile.fullName"
+          decoding="async"
+        />
+      </div>
 
       <div class="about-detail__grid">
         <div class="about-detail__main">
@@ -28,15 +40,6 @@ const languages = computed(() => aboutDetail.value.languages)
         </div>
 
         <aside class="about-detail__side reveal">
-          <img
-            class="about-detail__photo"
-            src="/profile.webp"
-            width="400"
-            height="500"
-            :alt="profile.fullName"
-            loading="lazy"
-            decoding="async"
-          />
           <div class="side__block">
             <span class="side__label">In short</span>
             <p class="about-detail__short">{{ about.paragraphs[0] }}</p>

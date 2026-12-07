@@ -78,10 +78,22 @@
   top: 110px;
 }
 
+.about-detail__head {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.about-detail__head .about-detail__title {
+  margin-top: 0;
+}
+
 /* 사진 배경이 흰색이라 어두운 테마에서 뜨지 않게 가는 테두리를 둔다 */
 .about-detail__photo {
   display: block;
-  width: 180px;
+  width: 200px;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -333,7 +345,13 @@
     position: static;
   }
 
+  .about-detail__head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .about-detail__photo {
+    order: -1;
     width: 120px;
   }
 
