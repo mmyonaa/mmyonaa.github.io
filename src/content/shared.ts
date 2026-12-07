@@ -23,19 +23,19 @@ export const contacts: ContactItem[] = [
 export const skills: SkillGroup[] = [
   {
     category: 'Frontend',
-    items: ['Vue.js', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Pinia', 'SCSS', 'Tailwind CSS'],
+    items: ['Vue 3', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Pinia', 'vue-i18n', 'Tailwind CSS', 'SCSS', 'PWA'],
   },
   {
-    category: 'Backend',
-    items: ['Node.js', 'Fastify', 'Koa', 'PostgreSQL', 'TypeORM', 'Prisma', 'Redis', 'BullMQ'],
+    category: 'Backend · Data',
+    items: ['Node.js', 'Fastify', 'Koa', 'TypeORM', 'Prisma', 'PostgreSQL', 'OpenSearch', 'Kafka', 'OCSF', 'Redis', 'BullMQ'],
   },
   {
     category: 'Infra · Tooling',
-    items: ['AWS EC2', 'Nginx', 'PM2', 'Vite', 'GitHub Actions', 'Grafana'],
+    items: ['AWS EC2', 'S3', 'SES', 'Docker', 'Nginx', 'PM2', 'Vite', 'vite-ssg', 'Jest', 'Grafana', 'Git', 'GitHub Actions', 'Jira', 'Confluence'],
   },
   {
     category: 'AI',
-    items: ['LiteLLM', 'AI SDK', 'Multi-provider LLM'],
+    items: ['LiteLLM', 'AI SDK', 'Multi-provider LLM', 'MCP'],
   },
 ]
 
