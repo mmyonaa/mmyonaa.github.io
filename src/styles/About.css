@@ -26,23 +26,57 @@
   margin: 0;
 }
 
-.about__services {
+.about__skills {
+  margin: 32px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.about__skill-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about__skill-row dt {
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.about__skill-row dd {
+  margin: 0;
+}
+
+.about__skill-row ul {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 4px 0;
 }
 
-.about__services li {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--dim);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 16px;
+.about__skill-row li {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* 항목 사이 구분점 — 줄 끝에서 꺾여도 다음 줄 첫 항목 앞에 남지 않게 앞 항목 뒤에 단다 */
+.about__skill-row li:not(:last-child)::after {
+  content: '·';
+  margin: 0 10px;
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .about__skill-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .about__more {
