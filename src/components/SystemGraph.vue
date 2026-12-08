@@ -6,7 +6,8 @@ import { computed, ref } from 'vue'
 import type { SystemMap } from '../content/types'
 
 // preview: 랜딩 카드처럼 바깥이 이미 링크인 자리에 그릴 때 — 노드를 링크로 만들지 않고 호버도 끈다
-const props = defineProps<{ map: SystemMap; currentSlug: string; preview?: boolean }>()
+// mini: preview 를 썸네일 크기로 — 글자를 모두 빼고 상자와 선만 남긴다 (preview 를 함께 켠다)
+const props = defineProps<{ map: SystemMap; currentSlug: string; preview?: boolean; mini?: boolean }>()
 
 const hovered = ref('')
 
@@ -59,7 +60,7 @@ function pos(x: number, y: number) {
 </script>
 
 <template>
-  <div class="sysmap" :class="{ 'sysmap--preview': preview }">
+  <div class="sysmap" :class="{ 'sysmap--preview': preview, 'sysmap--mini': mini }">
     <svg class="sysmap__edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <line
         v-for="e in edges"

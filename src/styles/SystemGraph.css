@@ -214,3 +214,30 @@ a.sysmap__node.is-hot {
     white-space: nowrap;
   }
 }
+
+/* 썸네일 — 글자 없이 상자와 선만. 현재 프로젝트 노드는 금색으로 채운다 */
+.sysmap--mini .sysmap__layer,
+.sysmap--mini .sysmap__edge-label,
+.sysmap--mini .sysmap__node > span {
+  display: none !important;
+}
+
+.sysmap--mini .sysmap__node,
+.sysmap--mini .sysmap__node.is-plain {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 10px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.sysmap--mini .sysmap__node.is-current {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.sysmap--mini .sysmap__edges {
+  display: block;
+}
