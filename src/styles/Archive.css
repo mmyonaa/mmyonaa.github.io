@@ -2,6 +2,7 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  padding-top: 80px; /* 헤더가 fixed 라 흐름에서 자리를 차지하지 않는다 */
 }
 
 .archive__wrap {

@@ -13,7 +13,8 @@ import { splitTitle } from '../title'
 import { locale } from '../i18n'
 import { openLightbox } from '../lightbox'
 
-const props = defineProps<{ project: Project }>()
+// back: 돌아갈 목록의 해시 (랜딩 '#/' · 전체 프로젝트 '#/archive')
+const props = defineProps<{ project: Project; back: string }>()
 
 // 글자가 든 그림(localizedImages)은 영문 로케일에서 '-en' 변형을 쓴다 — 테마 변형은 슬라이더가 그 뒤에 붙인다
 const images = computed(() => {
@@ -77,6 +78,7 @@ const systemMap = computed(() =>
   <article class="detail">
     <div class="detail__wrap">
       <header class="detail__head">
+        <a class="detail__back" :href="back">← {{ back === '#/archive' ? 'All projects' : 'Back to index' }}</a>
         <p class="eyebrow reveal">( Project {{ num }} / {{ totalLabel }} )</p>
         <h1 class="detail__title reveal">
           <span class="detail__title-main">{{ title.main }}</span>
