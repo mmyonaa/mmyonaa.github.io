@@ -70,7 +70,7 @@ portfolio/
 │  │  ├─ site.ts             #   언어별 사이트 텍스트 (tagline·about·aboutDetail) — siteKo/siteEn
 │  │  ├─ ko.ts / en.ts       #   로케일별 SiteContent 조립 (shared + site + projects 병합)
 │  │  └─ projects/           #   프로젝트 텍스트 — <slug>.ts 안에 ko·en 나란히 (+ index.ts 집계)
-│  ├─ components/            # Navbar·Hero·About(Detail)·Works·Archive·Contact·ProjectDetail·SubBar
+│  ├─ components/            # Navbar·Hero·About(Detail)·Works·Archive·Contact·ProjectDetail
 │  │                         # ImageSlider·Lightbox·CommandPalette·BootIntro·SystemGraph
 │  │                         # ThemeToggle·LanguageToggle·CursorFollower·Stars
 │  └─ styles/                # 컴포넌트별 추출 CSS
