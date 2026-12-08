@@ -23,7 +23,7 @@ const commands = computed<Cmd[]>(() => {
   const list: Cmd[] = [
     { id: 'home', label: 'Home', hint: 'section', keywords: '홈 top', run: () => go('#top') },
     { id: 'about', label: 'About', hint: 'page', keywords: '소개', run: () => go('#/about') },
-    { id: 'works', label: 'Works', hint: 'section', keywords: '프로젝트 projects', run: () => go('#works') },
+    { id: 'works', label: 'Selected works', hint: 'section', keywords: '프로젝트 projects', run: () => go('#works') },
     { id: 'archive', label: 'All projects', hint: 'page', keywords: '전체 프로젝트 archive 아카이브', run: () => go('#/archive') },
     { id: 'contact', label: 'Contact', hint: 'section', keywords: '연락', run: () => go('#contact') },
     ...projects.value.map((p) => ({
