@@ -12,7 +12,7 @@ export const ko: ProjectText = {
     "방문자는 회원가입·개인정보 동의 후 iframe 콘텐츠를 플레이하며 활동이 기록되고, 설문까지 참여해 발송 조건을 충족하면 Kakao API로 기프티콘이 자동 발송됩니다. 모든 활동·설문 데이터는 PostgreSQL에 적재되며, 관리자는 콘텐츠·설문·발송을 한 곳에서 운영합니다.",
     "발송 요청 뒤 예약 상태를 1초 간격으로 폴링하고, 응답이 실패하면 최대 10회까지 재요청합니다. 상태가 실패로 확정되면 알림을 노출하고, 완료(GIFT_ENDED)되면 결과 화면에 반영하며 필요 시 배치로 완료 주문을 재조회해 값을 갱신합니다."
   ],
-  "description": "현장 해설 프로그램 참여를 이미지 인식으로 인증하고, 단계별 인증서·카카오 기프티콘 발송과 관리자 통계·정산까지 구현한 참여 인증제 디지털 콘텐츠 서비스.",
+  "description": "현장 해설 프로그램 참여를 이미지 인식으로 인증하고 단계별 인증서·카카오 기프티콘을 발송하는 참여 인증제 서비스와, 통계·정산용 관리자 시스템을 단독으로 설계·개발했습니다.",
   "imageNote": "화면 속 해설 콘텐츠(일러스트·교안)는 별도 제작팀의 저작물입니다 — 본 작업 범위는 콘텐츠 플레이·활동 기록·인증 플랫폼 개발입니다.",
   "overview": [
     "국립생태원 방문자가 해설 프로그램 참여를 인증하고 인증서·기프티콘을 받는 서비스입니다. 콘텐츠 서비스와 관리자 시스템을 단독 설계·개발했으며, 별도로 제작된 APOC 콘텐츠를 iframe으로 연동했습니다."
@@ -52,7 +52,7 @@ export const en: ProjectText = {
     'After a send request, the reservation status is polled every second and retried up to 10 times on failure. A confirmed failure surfaces an alert, completion (GIFT_ENDED) updates the result screen, and an optional batch re-poll of completed orders reconciles the final values.',
   ],
   description:
-    'A participation-certification content service: visitors certify on-site guided programs via image recognition, earn tiered certificates, receive KakaoTalk gifticons, and admins run stats and settlement.',
+    'I designed and built, solo, a participation-certification service where visitors certify on-site guided programs via image recognition and receive tiered certificates and KakaoTalk gifticons, along with the admin system for stats and settlement.',
   imageNote:
     'The interpretive content shown (illustrations · curriculum) was produced by a separate content team — my work covers the playback, activity-logging and verification platform.',
   overview: [

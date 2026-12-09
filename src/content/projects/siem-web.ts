@@ -7,13 +7,13 @@ export const ko: ProjectText = {
     { value: "3개", label: "SSE 스트림 엔드포인트" },
   ],
   statsNote: "2026.07 기준 코드 실측 · 구조 수치",
-  "team": "10인 이하 팀 · 협업 (AI 리포트 에디터 단독)",
+  "team": "10인 이하 팀 · 협업 (리포트 에디터 AI 편집 기능 단독)",
   "status": "PoC · 데모 (진행 중)",
   "title": "SIEM 관제 웹 플랫폼 · 보안 이벤트 모니터링·대응",
   "description": "보안 이벤트 조회부터 인시던트 대응·AI 리포트 작성까지 지원하는 Next.js 웹 플랫폼입니다.",
   "mediaNote": "출시 전 제품으로 화면은 비공개합니다.",
   "overview": [
-    "팀과 함께 인시던트·리포트·엔드포인트의 화면과 API, Prisma·PostgreSQL 데이터 계층을 개발했습니다. 이 중 AI 리포트 에디터는 단독으로 맡았습니다."
+    "팀과 함께 인시던트·리포트·엔드포인트의 화면과 API, Prisma·PostgreSQL 데이터 계층을 개발했습니다. 이 중 리포트 에디터의 AI 편집 기능은 단독으로 개발했습니다."
   ],
   "highlights": [
     "인시던트·엔드포인트 관리 화면과 API 협업 개발",
@@ -27,7 +27,7 @@ export const ko: ProjectText = {
     },
     {
       "title": "AI 편집 제안의 변경 내용 비교",
-      "body": "AI가 제안한 재작성·확장·설명 보완을 사용자가 검토한 뒤 반영하도록 구현했습니다. 블록 단위 변경뿐 아니라 표의 셀과 문장 안의 문자 단위 차이도 비교해 강조했습니다. 변경 전후를 미리보기에서 확인하고 반영하거나 거절할 수 있도록 해, AI 편집 결과의 적용 여부를 사용자가 결정하게 했습니다."
+      "body": "AI가 제안한 재작성·확장·설명 보완을 바로 덮어쓰지 않고, 사용자가 검토한 뒤 반영하거나 거절하는 흐름으로 만들었습니다. 분석가가 AI 초안을 그대로 믿지 않고 확인한 뒤 고객 제출용 리포트를 완성하게 하려는 것입니다. 변경 전후 비교에는 팀이 구현한 diff 뷰어를 연결해, 블록·표의 셀·문장 안의 문자 단위 차이를 미리보기에서 확인합니다."
     },
     {
       "title": "리포트 형식별 내보내기",
@@ -35,7 +35,7 @@ export const ko: ProjectText = {
     },
     {
       "title": "분석 출력·SSE 규격 설계와 서버·웹 연동",
-      "body": "분석 출력 스키마와 SSE 이벤트 규격을 직접 정하고 AI 서버·웹 양쪽에 구현했습니다. 진행률·부분 결과·완료·오류 상태를 관제 화면에 연결하고, 로그 검색·집계는 OpenSearch로 처리했습니다. 오래 걸리는 분석·리포트 생성은 REST·SSE로 AI 서버에 위임했습니다."
+      "body": "AI 서버와 웹이 분리돼 있어, 출력 형식이 어긋나면 화면과 리포트가 서로 다른 값을 보여줄 수 있었습니다. 그래서 분석 출력 스키마와 SSE 이벤트 규격을 직접 정하고 AI 서버·웹 양쪽에 구현했습니다. 진행률·부분 결과·완료·오류 상태를 관제 화면에 연결하고, 로그 검색·집계는 OpenSearch로 처리했습니다. 오래 걸리는 분석·리포트 생성은 REST·SSE로 AI 서버에 위임해 웹의 요청 처리 경로와 떼어냈습니다."
     },
     {
       "title": "데이터 시각화 · 킬체인 그래프",
@@ -59,14 +59,14 @@ export const en: ProjectText = {
     { value: "3", label: "SSE stream endpoints" },
   ],
   statsNote: "Measured from the code as of Jul 2026 \u00b7 structural counts",
-  "team": "Team under 10 · collaborative (AI report editor solo)",
+  "team": "Team under 10 · collaborative (report editor's AI editing solo)",
   "status": "PoC · demo (in progress)",
   "title": "SIEM Operations Web Platform · Security Event Monitoring",
-  "description": "A Next.js 15 full-stack web application for a multi-tenant SIEM security platform. I co-developed the SIEM dashboard and incident management with the team, and independently developed the AI report editor.",
+  "description": "A Next.js 15 full-stack web application for a multi-tenant SIEM security platform. I co-developed the SIEM dashboard and incident management with the team, and built the report editor's AI editing features on my own.",
   "mediaNote": "Screens are withheld for this pre-release product.",
   "overview": [
     "The web surface of the SIEM platform — a Next.js 15 (App Router) full-stack app. As one of the main contributors on this team project, I built screens and APIs across the incident, report, and endpoint domains — from UI/server components to API routes and the DB layer (Prisma/PostgreSQL, multi-schema).",
-    "I independently developed the BlockNote-based AI security report editor: I built custom blocks (charts, status cards), the preview-before-commit flow that highlights AI edit suggestions with block/table/character-level diffs, multilingual (ko/en/ja) report storage, and PDF/DOCX/CSV · XLSX export. I also owned the SIEM dashboard charts (Recharts), the MITRE ATT&CK kill-chain topology graph (XY Flow/dagre), and BullMQ worker/cron automation, and wired heavy analysis and generation to be delegated to the AI server (REST/SSE)."
+    "In the BlockNote-based security report editor, I built the AI editing features on my own: generating the edit suggestions and wiring them into the team's block/table/character-level diff viewer, so a suggestion is reviewed before it is applied. The editor's custom blocks (charts, status cards), multilingual (ko/en/ja) report storage, and PDF/DOCX/CSV · XLSX export were built together with the team. I also owned the SIEM dashboard charts (Recharts), the MITRE ATT&CK kill-chain topology graph (XY Flow/dagre), and BullMQ worker/cron automation, and wired heavy analysis and generation to be delegated to the AI server (REST/SSE)."
   ],
   "highlights": [
     "Next.js 15 App Router full-stack collaboration (UI, API routes, Prisma)",
@@ -86,7 +86,7 @@ export const en: ProjectText = {
     },
     {
       "title": "Comparing AI editing suggestions",
-      "body": "Implemented review before applying AI rewrites, expansions, and clarifications. Differences are highlighted at block, table-cell, and inline-character levels. Users preview the changes and accept or reject the suggestion, retaining control over whether AI edits are applied."
+      "body": "AI rewrites, expansions, and clarifications are not written over the text directly; the user reviews each suggestion and accepts or rejects it. The aim is that analysts verify an AI draft rather than trust it while finishing a customer-facing report. For the before/after comparison I wired the suggestions into the team-built diff viewer, which highlights differences at block, table-cell, and inline-character levels in a preview."
     },
     {
       "title": "Format-specific report export",
@@ -94,7 +94,7 @@ export const en: ProjectText = {
     },
     {
       "title": "Shared analysis schema and SSE contract",
-      "body": "Defined the analysis output schema and SSE event contract and implemented both the AI-server and web sides. Connected progress, partial results, completion, and errors to the monitoring UI; OpenSearch handles log search and aggregation. Long-running analysis and report generation are delegated to the AI server through REST and SSE."
+      "body": "The AI server and the web app are separate, so if the output format drifted, the screen and the report could show different values. I therefore defined the analysis output schema and SSE event contract and implemented both the AI-server and web sides. Connected progress, partial results, completion, and errors to the monitoring UI; OpenSearch handles log search and aggregation. Long-running analysis and report generation are delegated to the AI server through REST and SSE, keeping them off the web app's request path."
     },
     {
       "title": "Data visualization & kill-chain graph",

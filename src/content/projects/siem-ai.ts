@@ -28,23 +28,23 @@ export const ko: ProjectText = {
     },
     {
       "title": "분석 근거 수집과 LLM 추론 분리",
-      "body": "Triage가 우선순위에 따라 실행 범위를 정하고, 코드 기반 IOC·MITRE·Network 에이전트가 병렬로 근거를 수집합니다. Triage는 위협 인텔에 매칭되면 LLM 없이 코드로 즉시 판정하고, 그렇지 않으면 위협 인텔·엔드포인트·파일 평판·서명·유사 인시던트 조회 도구 5종 중 필요한 것을 LLM이 골라 호출합니다(Tool Use · 최대 5단계). 판정은 zod 스키마로 형식을 강제해 받고, 해석에 실패하면 판정 보류로 돌아갑니다. SecurityIntel은 추가 판단이 필요할 때만 실행해 보안 권고문을 검색하고 본문에서 IOC를 추출해 위협 인텔 DB에 적재하며, 마지막에 Correlation이 결과를 종합합니다. kill-chain 그래프·위협 점수·신뢰도의 출력 형식을 zod로 정의·검증해 웹과 리포트에서 활용하도록 했습니다."
+      "body": "인시던트 1건을 판정하려면 IOC·MITRE·네트워크·외부 위협 조회를 모두 거쳐야 해서, 전 단계를 항상 실행하면 LLM 호출 비용과 분석 시간이 함께 늘어납니다. 그래서 Triage가 우선순위에 따라 실행 범위를 먼저 정하고, 근거 수집은 LLM을 쓰지 않는 코드 기반 IOC·MITRE·Network 에이전트가 병렬로 맡습니다. Triage는 위협 인텔에 매칭되면 LLM 없이 코드로 즉시 판정하고, 그렇지 않을 때만 위협 인텔·엔드포인트·파일 평판·서명·유사 인시던트 조회 도구 5종 중 필요한 것을 LLM이 골라 호출합니다(Tool Use · 최대 5단계). 판정은 zod 스키마로 형식을 강제해 받고, 해석에 실패하면 판정 보류로 돌아갑니다. 비용이 큰 SecurityIntel은 판정이 서지 않을 때만 실행해 보안 권고문을 검색하고 본문에서 IOC를 추출해 위협 인텔 DB에 적재하며, 마지막에 Correlation이 결과를 종합합니다. kill-chain 그래프·위협 점수·신뢰도는 출력 형식을 zod로 정의·검증합니다. AI 서버와 웹이 분리돼 있어, 형식이 어긋나면 화면과 리포트가 서로 다른 값을 보여줄 수 있기 때문입니다."
     },
     {
       "title": "진행 상황 스트리밍과 수동 재분석",
-      "body": "SSE로 진행률·부분 결과·완료·오류 이벤트를 전달합니다. 이전 분석 맥락을 반영하는 수동 재분석도 자동 분석과 같은 파이프라인을 사용합니다. 컴플라이언스 분석과 번역은 백그라운드로, 리포트 생성은 BullMQ·Redis 비동기 작업으로 분리했습니다."
+      "body": "분석이 오래 걸려도 화면이 결과만 기다리지 않도록 SSE로 진행률·부분 결과·완료·오류 이벤트를 전달합니다. 이전 분석 맥락을 반영하는 수동 재분석도 자동 분석과 같은 파이프라인을 사용합니다. 컴플라이언스 분석과 번역은 백그라운드로, 리포트 생성은 BullMQ·Redis 비동기 작업으로 분리해 요청 처리 경로와 떼어냈습니다."
     },
     {
       "title": "LLM 호출과 장애 대비 정책 통합",
-      "body": "공급자별 SDK 호출을 LiteLLM의 OpenAI 호환 경로로 통합했습니다. 자동 폴백, 공급자별 동시성, 토큰 사용량을 공통 계층에서 제어하고 429·5xx 응답에는 Retry-After를 우선한 지수 백오프를 적용했습니다. 공급자 상태는 10초 TTL 캐시로 확인합니다."
+      "body": "공급자별 SDK 호출이 코드 여러 곳에 흩어져 있어, 재시도나 호출량 제어를 넣으려면 같은 코드를 공급자 수만큼 고쳐야 했습니다. 그래서 모든 호출을 LiteLLM의 OpenAI 호환 경로 하나로 모으고, 429·5xx 응답의 재시도(Retry-After를 우선한 지수 백오프)와 공급자별 동시 호출 상한, 요청 단위 토큰 상한을 공통 계층 한 곳에서 제어했습니다. 공급자 상태는 10초 TTL 캐시로 확인합니다."
     },
     {
       "title": "테넌트별 모델 관리와 BYOK",
-      "body": "LiteLLM Admin API로 모델을 생성·검증·삭제하고, 가상 키와 팀별 허용목록으로 접근 범위를 제한했습니다. 모델 검증에는 가상 키와 별칭을 사용한 호출을 적용하고, 삭제 중 허용목록 동기화가 실패하면 롤백하도록 구성했습니다."
+      "body": "LiteLLM Admin API로 모델을 생성·검증·삭제하고, 한 테넌트의 키로 다른 테넌트의 모델을 호출할 수 없도록 가상 키와 팀별 허용목록으로 접근 범위를 제한했습니다. 관리자 키는 AI 서버에만 두어 웹에서 LLM 프록시로 직접 접근하는 경로를 없앴습니다. 모델을 등록한 직후에는 가상 키와 별칭으로 실제 호출을 한 번 보내 검증하고, 검증이나 허용목록 갱신이 실패하면 방금 만든 배포를 되돌립니다. 등록은 됐는데 호출되지 않는 모델이 남지 않게 하기 위해서입니다."
     },
     {
       "title": "오류·트래픽 관측",
-      "body": "Grafana 대시보드에서 AI 서버와 웹 플랫폼의 오류·트래픽을 확인하도록 구성했습니다. 배포 후 오류율·트래픽 변화를 통해 서버와 웹 플랫폼의 동작 상태를 점검했습니다."
+      "body": "사내에 구축된 Grafana에서 대시보드를 필요에 맞게 커스터마이징해 AI 서버와 웹 플랫폼의 오류·트래픽을 확인했습니다. 배포 후 오류율·트래픽 변화를 통해 서버와 웹 플랫폼의 동작 상태를 점검했습니다."
     },
     {
       "title": "보안 벤더 데이터 기반 데모 · 제품 발표",
@@ -76,7 +76,7 @@ export const en: ProjectText = {
     "Designed the multi-agent incident-analysis orchestrator — 8 role-specific agents",
     "Built the automated analysis pipeline downstream of the Redis queue, on the OCSF ingestion layer",
     "Correlation structured output — kill-chain graph, threat score, confidence",
-    "LiteLLM gateway consolidation — unified multi-provider calls, fallback, token control",
+    "LiteLLM gateway consolidation — unified multi-provider calls, shared retry, concurrency caps, token limits",
     "Per-tenant model management and BYOK virtual-key isolation"
   ],
   "techNotes": [
@@ -90,19 +90,19 @@ export const en: ProjectText = {
     },
     {
       "title": "SSE streaming & manual re-analysis",
-      "body": "The pipeline is exposed over SSE, delivering progress, partial results, complete, and error events in real time, tracking completed-agent counts per run. A manual re-analysis path re-runs a specific incident with prior analysis context, sharing the same code as the automatic (queue) path."
+      "body": "So the screen is not left waiting on a long analysis, the pipeline is exposed over SSE, delivering progress, partial results, complete, and error events in real time and tracking completed-agent counts per run. A manual re-analysis path re-runs a specific incident with prior analysis context, sharing the same code as the automatic (queue) path."
     },
     {
       "title": "LiteLLM gateway consolidation",
-      "body": "Per-provider SDK branches were consolidated behind an OpenAI-compatible client so every call goes through the LiteLLM gateway. Fallback models, per-provider semaphore concurrency, 429/5xx exponential backoff (Retry-After first), and token budgets moved into the gateway/middleware layer, and provider status is health-checked with a 10s TTL cache. Chat Completions API is used for multi-step tool calls."
+      "body": "Provider SDK calls were scattered across the code, so adding retries or call-volume control meant changing the same code once per provider. I consolidated them behind an OpenAI-compatible client so every call goes through the LiteLLM gateway, and moved 429/5xx retries (exponential backoff, Retry-After first), per-provider concurrency caps, and per-request token limits into one shared layer. Provider status is health-checked with a 10s TTL cache. Chat Completions API is used for multi-step tool calls."
     },
     {
       "title": "Multi-tenant AI models & BYOK",
-      "body": "Per-tenant model deployments are created, verified (virtual key + alias ping), and deleted (with rollback on allow-list sync failure) via the LiteLLM Admin API. Tenant isolation uses a virtual key + team-level allow-list to block cross-tenant access. Translation is delegated to a separate endpoint, and health endpoints are split into live/readiness."
+      "body": "Per-tenant model deployments are created, verified, and deleted via the LiteLLM Admin API. Tenant isolation uses a virtual key + team-level allow-list to block cross-tenant access, and the admin key lives only on the AI server, so the web app has no direct path to the LLM proxy. Right after a model is registered it is verified with one real call using the virtual key and alias; if verification or the allow-list update fails, the new deployment is rolled back so that no registered-but-uncallable model is left behind. Translation is delegated to a separate endpoint, and health endpoints are split into live/readiness."
     },
     {
       "title": "Operational observability",
-      "body": "I built Grafana dashboards that show errors and traffic across the AI server and the web platform on one screen. Because the pipeline runs unattended, there had to be a separate path for a human to notice \"did an analysis fail?\" — and comparing error-rate and traffic shifts after a deploy is how outages and performance regressions get caught."
+      "body": "I customized dashboards on the company's existing Grafana to watch errors and traffic across the AI server and the web platform. Because the pipeline runs unattended, there had to be a separate path for a human to notice \"did an analysis fail?\" — and comparing error-rate and traffic shifts after a deploy is how outages and performance regressions get caught."
     },
     {
       "title": "Demos and product presentations on multi-vendor data",
