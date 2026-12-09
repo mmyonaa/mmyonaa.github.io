@@ -11,7 +11,6 @@ import About from './components/About.vue'
 import Works from './components/Works.vue'
 import Contact from './components/Contact.vue'
 import BackToTop from './components/BackToTop.vue'
-import SubBar from './components/SubBar.vue'
 import { profile, projects } from './data'
 import { locale } from './i18n'
 import { splitTitle } from './title'
@@ -49,8 +48,10 @@ const project = computed(() => {
 const isAbout = computed(() => route.value.name === 'about')
 const isArchive = computed(() => route.value.name === 'archive')
 const isHome = computed(() => route.value.name === 'home')
-// 하위 페이지의 '돌아가기' 목적지 — 왔던 자리로 가깝게 돌려보낸다
-const backTo = computed(() => (isAbout.value ? '#about' : isArchive.value ? '#works' : '#/'))
+// 프로젝트 상세의 '돌아가기' 목적지 — 상세로 들어온 목록(랜딩 · 전체 프로젝트)으로 돌려보낸다
+const listHash = ref('#/')
+// 헤더의 현재 위치 표시 — 메뉴 한 칸에 해당하는 페이지만
+const navCurrent = computed(() => (isAbout.value ? '#/about' : isArchive.value ? '#/archive' : ''))
 
 // 목록을 떠나기 직전의 스크롤 위치. 해시 변경이 라우트가 바뀌는 유일한 경로라
 // 여기서만 기록하면 '떠난 순간의 자리' 가 항상 최신으로 남는다.
@@ -58,7 +59,11 @@ let homeScroll = 0
 
 function onHash() {
   if (route.value.name === 'home') homeScroll = window.scrollY
-  route.value = getRoute()
+  const next = getRoute()
+  if (next.name === 'project' && route.value.name !== 'project') {
+    listHash.value = route.value.name === 'archive' ? '#/archive' : '#/'
+  }
+  route.value = next
 }
 
 // 라우트 전환은 애니메이션 없이 즉시 — html 의 scroll-behavior: smooth 를 덮는다
@@ -153,11 +158,10 @@ onUnmounted(() => {
   <Lightbox />
   <CommandPalette />
   <BootIntro />
-  <!-- About 은 메뉴의 한 칸이라 랜딩과 같은 헤더를 쓴다(현재 위치 표시) -->
-  <Navbar v-if="isHome || isAbout" :current="isAbout ? '#/about' : ''" />
-  <SubBar v-else :back="backTo" />
+  <!-- 모든 페이지가 같은 헤더를 쓴다. 메뉴 한 칸인 페이지(About · 전체 프로젝트)는 현재 위치를 표시한다 -->
+  <Navbar :current="navCurrent" />
   <main id="main" tabindex="-1">
-    <ProjectDetail v-if="project" :key="project.slug" :project="project" @vue:mounted="onSubpageMounted" />
+    <ProjectDetail v-if="project" :key="project.slug" :project="project" :back="listHash" @vue:mounted="onSubpageMounted" />
     <AboutDetail v-else-if="isAbout" @vue:mounted="onSubpageMounted" />
     <Archive v-else-if="isArchive" @vue:mounted="onSubpageMounted" />
     <template v-else>

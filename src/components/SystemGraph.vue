@@ -5,7 +5,9 @@
 import { computed, ref } from 'vue'
 import type { SystemMap } from '../content/types'
 
-const props = defineProps<{ map: SystemMap; currentSlug: string }>()
+// preview: 랜딩 카드처럼 바깥이 이미 링크인 자리에 그릴 때 — 노드를 링크로 만들지 않고 호버도 끈다
+// mini: preview 를 썸네일 크기로 — 글자를 모두 빼고 상자와 선만 남긴다 (preview 를 함께 켠다)
+const props = defineProps<{ map: SystemMap; currentSlug: string; preview?: boolean; mini?: boolean }>()
 
 const hovered = ref('')
 
@@ -38,10 +40,19 @@ const edges = computed(() =>
       mx: (a.x + b.x) / 2,
       my: (a.y + b.y) / 2,
       label: e.label,
-      hot: hovered.value === e.from || hovered.value === e.to,
+      hot: props.preview
+        ? e.from === current.value || e.to === current.value
+        : hovered.value === e.from || hovered.value === e.to,
     }
   }),
 )
+
+// 미리보기에서는 현재 프로젝트 노드에 닿는 엣지를 늘 강조해, 이 프로젝트가 어디에 있는지 보이게 한다
+const current = computed(() => props.map.nodes.find((n) => n.slug === props.currentSlug)?.id ?? '')
+
+function linked(n: { slug?: string; current: boolean }) {
+  return !props.preview && !!n.slug && !n.current
+}
 
 function pos(x: number, y: number) {
   return { left: x + '%', top: y + '%' }
@@ -49,7 +60,7 @@ function pos(x: number, y: number) {
 </script>
 
 <template>
-  <div class="sysmap">
+  <div class="sysmap" :class="{ 'sysmap--preview': preview, 'sysmap--mini': mini }">
     <svg class="sysmap__edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <line
         v-for="e in edges"
@@ -85,17 +96,17 @@ function pos(x: number, y: number) {
     </span>
 
     <component
-      :is="n.slug && !n.current ? 'a' : 'div'"
+      :is="linked(n) ? 'a' : 'div'"
       v-for="n in nodes"
       :key="n.id"
-      :href="n.slug && !n.current ? `#/project/${n.slug}` : undefined"
+      :href="linked(n) ? `#/project/${n.slug}` : undefined"
       class="sysmap__node"
       :class="{ 'is-current': n.current, 'is-hot': hovered === n.id, 'is-plain': !n.slug }"
       :style="pos(n.x, n.y)"
-      @pointerenter="hovered = n.id"
+      @pointerenter="preview || (hovered = n.id)"
       @pointerleave="hovered = ''"
     >
-      <span class="sysmap__node-title">{{ n.label }}<template v-if="n.slug && !n.current"> ↗</template></span>
+      <span class="sysmap__node-title">{{ n.label }}<template v-if="linked(n)"> ↗</template></span>
       <span v-if="n.sub" class="sysmap__node-sub">{{ n.sub }}</span>
       <span v-if="n.current" class="sysmap__node-here">This project</span>
     </component>

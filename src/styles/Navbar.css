@@ -173,8 +173,9 @@
     gap: 0;
     padding: 8px 22px 14px;
     font-size: 1rem;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
+    /* 불투명하게 — 헤더(.nav--open)에도 backdrop-filter 가 있어 안쪽 패널의 흐림은 먹지 않고,
+       반투명 배경만 남으면 하위 페이지 본문 글자가 메뉴 뒤로 비친다 */
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 

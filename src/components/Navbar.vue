@@ -10,7 +10,8 @@ const props = defineProps<{ current?: string }>()
 
 const links = [
   { href: '#/about', label: 'About me' },
-  { href: '#works', label: 'Works' },
+  // 랜딩의 Works 는 고른 몇 개뿐이라 헤더는 전체 목록으로 바로 보낸다 (About me 가 상세로 가는 것과 같다)
+  { href: '#/archive', label: 'Works' },
   { href: BLOG_URL, label: 'Blog', external: true },
   { href: '#contact', label: 'Contacts' },
 ]

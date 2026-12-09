@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { ComponentPublicInstance } from 'vue'
+import { systemMaps } from '../content/shared'
 import { featuredProjects, projects } from '../data'
 import { locale } from '../i18n'
 import { tints } from '../tints'
 import { splitTitle } from '../title'
 import ImageSlider from './ImageSlider.vue'
+import SystemGraph from './SystemGraph.vue'
 
 // 카드에 펼쳐 보이는 스택 수 — 나머지는 '+N' 으로 접고 상세에서 전부 본다
 const MAX_TAGS = 5
@@ -84,6 +86,12 @@ const t = computed(() =>
           :data-index="i"
           :class="['panel', { 'is-active': i === active }]"
         >
+          <!-- 좁은 화면에서는 왼쪽 고정 열이 없어 패널마다 제목을 단다 -->
+          <a class="panel__title" :href="`#/project/${p.slug}`">
+            <span class="panel__num">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="panel__title-main">{{ splitTitle(p.title).main }}</span>
+            <span v-if="splitTitle(p.title).sub" class="panel__title-sub">{{ splitTitle(p.title).sub }}</span>
+          </a>
           <ImageSlider
             v-if="p.images?.length"
             class="panel__slider"
@@ -94,12 +102,23 @@ const t = computed(() =>
             :frame="p.imageFrame"
             :themed="p.themedImages"
           />
-          <a v-else class="panel__mock" :style="{ background: tints[i % tints.length] }" :href="`#/project/${p.slug}`">
+          <a
+            v-else
+            class="panel__mock"
+            :class="{ 'has-graph': p.systemId }"
+            :style="{ background: tints[i % tints.length] }"
+            :href="`#/project/${p.slug}`"
+            :aria-label="p.title"
+          >
             <span class="panel__dots" aria-hidden="true"><i /><i /><i /></span>
             <span v-if="p.mediaNote" class="panel__lock" title="Confidential">
               <span aria-hidden="true">🔒</span> Confidential
             </span>
-            <span class="panel__ghost">{{ p.title }}</span>
+            <!-- 화면을 공개할 수 없는 프로젝트는 상세에 이미 공개된 시스템 구성도로 자리를 채운다 -->
+            <span v-if="p.systemId" class="panel__graph" aria-hidden="true">
+              <SystemGraph :map="systemMaps[p.systemId]" :current-slug="p.slug" preview />
+            </span>
+            <span v-else class="panel__ghost" aria-hidden="true">{{ p.title }}</span>
             <span class="panel__cta">View project ↗</span>
           </a>
 

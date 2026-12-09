@@ -448,6 +448,19 @@
   border-radius: 999px;
 }
 
+/* 점 막대는 캡처 아래쪽을 가린다 — 마우스가 있는 기기에서는 올렸을 때·키보드 포커스가 들어왔을 때만
+   보인다. 평소 위치는 장 번호(slider__count)가 알려 주고, 터치 기기는 늘 보인다 */
+@media (hover: hover) {
+  .slider__dots {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .slider:hover .slider__dots,
+  .slider:focus-within .slider__dots {
+    opacity: 1;
+  }
+}
+
 /* 보이는 점은 8px 이지만 누르는 영역은 24px — 패딩 안쪽만 칠한다 */
 .slider__dot {
   width: 24px;

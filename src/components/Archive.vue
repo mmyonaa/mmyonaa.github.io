@@ -1,9 +1,12 @@
 <script setup lang="ts">
 // 전체 프로젝트 표 — 랜딩은 앞의 몇 개만 보여주고, 나머지는 여기서 한눈에 훑는다.
 import { computed } from 'vue'
+import { systemMaps } from '../content/shared'
 import { projects } from '../data'
 import { locale } from '../i18n'
+import { theme } from '../theme'
 import { splitTitle } from '../title'
+import SystemGraph from './SystemGraph.vue'
 
 const MAX_TAGS = 6
 
@@ -13,6 +16,12 @@ const t = computed(() =>
     : { title: 'All projects', year: 'Year', project: 'Project', team: 'Team · Role', built: 'Built with', link: 'Link', live: 'Live', more: 'more' },
 )
 
+// 썸네일은 상세 슬라이더의 첫 장 — 테마별 캡처가 있으면 '-light' 변형으로 바꾼다 (ImageSlider 와 같은 규칙)
+function thumbOf(src: string | undefined, themed?: boolean) {
+  if (!src) return ''
+  return themed && theme.value === 'light' ? src.replace(/(\.\w+)$/, '-light$1') : src
+}
+
 const rows = computed(() =>
   projects.value.map((p) => ({
     ...p,
@@ -20,6 +29,7 @@ const rows = computed(() =>
     name: splitTitle(p.title),
     tags: p.tags.slice(0, MAX_TAGS),
     moreTags: Math.max(0, p.tags.length - MAX_TAGS),
+    thumb: thumbOf(p.images?.[0], p.themedImages),
   })),
 )
 </script>
@@ -46,11 +56,26 @@ const rows = computed(() =>
             <tr v-for="r in rows" :key="r.slug">
               <td class="archive__year">{{ r.year }}</td>
               <td class="archive__name">
-                <a :href="`#/project/${r.slug}`">
-                  <span v-if="r.live" class="archive__live" :title="t.live" aria-hidden="true" />
-                  {{ r.name.main }}
+                <a class="archive__project" :href="`#/project/${r.slug}`">
+                  <span class="archive__thumb" aria-hidden="true">
+                    <img v-if="r.thumb" :src="r.thumb" alt="" width="112" height="70" loading="lazy" decoding="async" />
+                    <!-- 화면을 공개할 수 없는 프로젝트는 글자 없는 구성도로 -->
+                    <SystemGraph
+                      v-else-if="r.systemId"
+                      :map="systemMaps[r.systemId]"
+                      :current-slug="r.slug"
+                      preview
+                      mini
+                    />
+                  </span>
+                  <span class="archive__label">
+                    <span class="archive__main">
+                      <span v-if="r.live" class="archive__live" :title="t.live" />
+                      {{ r.name.main }}
+                    </span>
+                    <span v-if="r.name.sub" class="archive__sub">{{ r.name.sub }}</span>
+                  </span>
                 </a>
-                <span v-if="r.name.sub" class="archive__sub">{{ r.name.sub }}</span>
               </td>
               <td class="archive__team">{{ r.team || '—' }}</td>
               <td class="archive__tags">

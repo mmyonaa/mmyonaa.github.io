@@ -2,6 +2,7 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  padding-top: 80px; /* 헤더가 fixed 라 흐름에서 자리를 차지하지 않는다 */
 }
 
 .archive__wrap {
@@ -64,17 +65,62 @@
   width: 64px;
 }
 
-.archive__name a {
+.archive__project {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  color: var(--text);
+}
+
+/* 썸네일 — 웹 화면 캡처는 머리말이 보이도록 위쪽 기준으로 자른다(세로 캡처도 같은 규칙) */
+.archive__thumb {
+  flex-shrink: 0;
+  width: 112px;
+  height: 70px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-2);
+  transition: border-color 0.2s ease;
+}
+
+.archive__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* 구성도는 절대 위치라 padding 이 먹지 않는다 — 크기를 줄여 가장자리에 여백을 둔다 */
+.archive__thumb .sysmap {
+  width: calc(100% - 24px);
+  height: calc(100% - 16px);
+  margin: 8px 12px;
+}
+
+.archive__label {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding-top: 2px;
+  word-break: keep-all;
+}
+
+.archive__main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: var(--text);
   transition: color 0.2s ease;
 }
 
-.archive__name a:hover {
+.archive__project:hover .archive__main {
   color: var(--gold);
+}
+
+.archive__project:hover .archive__thumb {
+  border-color: var(--gold);
 }
 
 .archive__sub {

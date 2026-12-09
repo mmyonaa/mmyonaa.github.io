@@ -161,8 +161,8 @@ a.rail__name:hover {
 .panels {
   display: flex;
   flex-direction: column;
-  gap: 16vh;
-  padding: 24vh 0;
+  gap: 10vh;
+  padding: 20vh 0;
 }
 
 /* 마지막 패널 뒤 '나머지 더 보기' — 상단 링크보다 눈에 띄는 주 진입점 */
@@ -236,6 +236,49 @@ a.rail__name:hover {
 
 :root[data-theme='light'] .panel__ghost {
   color: rgba(23, 22, 27, 0.16);
+}
+
+/* 패널 제목 — 좁은 화면에서만 (넓은 화면은 왼쪽 고정 열이 제목을 맡는다) */
+.panel__title {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .panel__title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .panel__num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+  }
+  .panel__title-main {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .panel__title-sub {
+    font-size: 0.95rem;
+    color: var(--dim);
+  }
+}
+
+/* 구성도 미리보기 — 위(창 점·잠금 표시)와 아래(View project)를 비워 둔다 */
+.panel__graph {
+  position: absolute;
+  inset: 52px 24px 44px;
+}
+
+@media (max-width: 560px) {
+  .panel__graph {
+    inset: 48px 10px 40px;
+  }
 }
 
 .panel__cta {
@@ -385,20 +428,9 @@ a.rail__name:hover {
     gap: 10px;
   }
 
-  .rail__sticky {
-    position: static;
-    height: auto;
-    padding: 8px 0 30px 34px;
-    gap: 14px;
-  }
-
-  .rail__line {
-    top: 6px;
-    bottom: 6px;
-  }
-
-  .rail__name {
-    font-size: 1.5rem;
+  /* 고정이 풀리면 첫 프로젝트 이름만 맨 위에 남아 오해를 산다 — 패널 제목이 대신한다 */
+  .rail {
+    display: none;
   }
 
   .panels {

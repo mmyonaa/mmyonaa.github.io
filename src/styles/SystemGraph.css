@@ -155,3 +155,89 @@ a.sysmap__node.is-hot {
     transition: none;
   }
 }
+
+/* 미리보기(랜딩 카드) — 카드 크기를 그대로 채우고, 좁은 화면에서도 세로로 쌓지 않는다.
+   카드 폭에 맞춰 노드를 줄이고, 380px 미만에서는 부제를 접어 노드끼리 겹치지 않게 한다 */
+.sysmap--preview {
+  container-type: inline-size;
+  max-width: none;
+  min-height: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  pointer-events: none;
+}
+
+.sysmap--preview .sysmap__node {
+  min-width: 0;
+  padding: 7px 11px;
+}
+
+.sysmap--preview .sysmap__node.is-plain {
+  padding: 5px 9px;
+}
+
+.sysmap--preview .sysmap__edge.is-hot {
+  stroke-width: 1.2;
+}
+
+@container (max-width: 380px) {
+  .sysmap--preview .sysmap__node-sub,
+  .sysmap--preview .sysmap__node-here,
+  .sysmap--preview .sysmap__layer,
+  .sysmap--preview .sysmap__edge-label {
+    display: none !important;
+  }
+  .sysmap--preview .sysmap__node,
+  .sysmap--preview .sysmap__node.is-plain {
+    padding: 4px 6px;
+    border-radius: 7px;
+  }
+  .sysmap--preview .sysmap__node-title,
+  .sysmap--preview .sysmap__node.is-plain .sysmap__node-title {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sysmap--preview {
+    display: block;
+    max-width: none;
+  }
+  .sysmap--preview .sysmap__edges,
+  .sysmap--preview .sysmap__edge-label {
+    display: block;
+  }
+  .sysmap--preview .sysmap__node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* 썸네일 — 글자 없이 상자와 선만. 현재 프로젝트 노드는 금색으로 채운다 */
+.sysmap--mini .sysmap__layer,
+.sysmap--mini .sysmap__edge-label,
+.sysmap--mini .sysmap__node > span {
+  display: none !important;
+}
+
+.sysmap--mini .sysmap__node,
+.sysmap--mini .sysmap__node.is-plain {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 10px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.sysmap--mini .sysmap__node.is-current {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.sysmap--mini .sysmap__edges {
+  display: block;
+}

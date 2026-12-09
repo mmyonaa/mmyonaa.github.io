@@ -2,6 +2,22 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  padding-top: 80px; /* 헤더가 fixed 라 흐름에서 자리를 차지하지 않는다 */
+}
+
+.detail__back {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 6px 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  transition: color 0.2s ease;
+}
+
+.detail__back:hover {
+  color: var(--gold);
 }
 
 
