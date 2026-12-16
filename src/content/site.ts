@@ -67,6 +67,12 @@ export const siteKo: SiteText = {
     ],
     activities: [
       {
+        period: '2026.12',
+        title: '임원 대상 통합 제안 · 협력사 제품 소개 프레젠테이션',
+        shortLabel: '임원·협력사 발표',
+        body: '국내 대기업 실무진 대상 제품 발표(2026.07) 뒤 후속 논의가 이어져, 보안 관제에 네트워크 관제를 더한 통합 제안을 IT 담당 임원과 현업 담당자에게 발표했습니다 (2026.12.15). 이튿날에는 일본계 SI 기업을 대상으로 제품 소개 발표를 진행했습니다 (2026.12.16). 두 자리 모두 발표와 제품 시연, 질의응답을 맡았습니다.',
+      },
+      {
         period: '2026.11',
         title: '협력 제안 프레젠테이션',
         shortLabel: '협력 제안 발표',
@@ -172,6 +178,12 @@ export const siteEn: SiteText = {
       },
     ],
     activities: [
+      {
+        period: '2026.12',
+        title: 'Executive Proposal and Partner Product Presentations',
+        shortLabel: 'Exec & partner talks',
+        body: "A July product presentation to a major Korean enterprise's practitioners led to follow-up talks, and I presented a proposal expanded from security operations to integrated security and network operations to its IT leadership and practitioners (Dec 15, 2026). The next day I gave a product presentation to a Japanese SI company (Dec 16, 2026). In both I delivered the presentation, ran the product demo, and handled the Q&A.",
+      },
       {
         period: '2026.11',
         title: 'Partnership Proposal Presentation',

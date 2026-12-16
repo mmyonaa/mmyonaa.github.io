@@ -48,7 +48,7 @@ export const ko: ProjectText = {
     },
     {
       "title": "보안 벤더 데이터 기반 데모 · 제품 발표",
-      "body": "여러 보안 벤더의 보안 이벤트 데이터로 탐지 → AI 분석 → 대응 → 리포트 생성으로 이어지는 데모를 구성했습니다. 고객사·협력사 대상 제품 발표를 국·영문으로 4회 진행하며 발표 자료 제작과 시연, 질의응답을 맡았습니다."
+      "body": "여러 보안 벤더의 보안 이벤트 데이터로 탐지 → AI 분석 → 대응 → 리포트 생성으로 이어지는 데모를 구성했습니다. 고객사·협력사 대상 제품 발표를 국·영문으로 6회 진행하며 발표 자료 제작과 시연, 질의응답을 맡았습니다."
     }
   ]
 }
@@ -106,7 +106,7 @@ export const en: ProjectText = {
     },
     {
       "title": "Demos and product presentations on multi-vendor data",
-      "body": "Designed a demonstration from threat detection through AI analysis and response to report generation using security event data from multiple vendors. Gave four product presentations to customers and partners in Korean and English, preparing the decks and handling the demos and Q&A."
+      "body": "Designed a demonstration from threat detection through AI analysis and response to report generation using security event data from multiple vendors. Gave six product presentations to customers and partners in Korean and English, preparing the decks and handling the demos and Q&A."
     }
   ]
 }
