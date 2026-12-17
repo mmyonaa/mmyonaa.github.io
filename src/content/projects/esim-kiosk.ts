@@ -3,11 +3,7 @@ import type { ProjectText } from '../shared'
 export const ko: ProjectText = {
   stats: [
     {
-      "value": "2곳",
-      "label": "설치 공항"
-    },
-    {
-      "value": "4대",
+      "value": "약 5대",
       "label": "배치 단말"
     },
     {
@@ -39,7 +35,7 @@ export const ko: ProjectText = {
   ],
   "description": "무인 eSIM 판매 키오스크. Vue 키오스크 웹을 주도적으로 개발하고, Android 앱의 프린터·결제·다국어 인코딩 등 하드웨어 연동 기능을 담당했습니다.",
   "overview": [
-    "나리타·하네다 공항 2곳에서 4대가 약 1년간 무인 가동한 eSIM 판매 단말입니다. 한국어·영어·일본어 화면을 제공하고, 30개국 이상의 상품을 일본 엔화로 판매하며 카드·QR·NFC 결제를 지원했습니다. Vue 3 PWA 웹 개발을 주도하고, 팀이 만든 Android WebView 앱의 하드웨어 연동을 개선했습니다. 일본 현지 설치와 초기 운영 대응도 맡았습니다."
+    "일본 내 공항 등 여러 곳에 약 5대를 배치해 약 1년간 무인 가동한 eSIM 판매 단말입니다. 한국어·영어·일본어 화면을 제공하고, 30개국 이상의 상품을 일본 엔화로 판매하며 카드·QR·NFC 결제를 지원했습니다. Vue 3 PWA 웹 개발을 주도하고, 팀이 만든 Android WebView 앱의 하드웨어 연동을 개선했습니다. 일본 현지 설치와 초기 운영 대응도 맡았습니다."
   ],
   "highlights": [
     "구형·신형 프린터 자동 감지와 일본어·한국어 출력 문제 해결",
@@ -69,11 +65,7 @@ export const ko: ProjectText = {
 export const en: ProjectText = {
   stats: [
     {
-      "value": "2",
-      "label": "Airports"
-    },
-    {
-      "value": "4",
+      "value": "~5",
       "label": "Kiosks deployed"
     },
     {
@@ -95,7 +87,7 @@ export const en: ProjectText = {
   photosNote: [
     'The unattended eSIM kiosk actually deployed at a store in Japan. Travelers complete everything themselves — choosing continent, country, and plan, paying, receiving the eSIM QR, and getting a printed/emailed receipt — with no staff.',
     'I improved and extended the app’s payment-terminal (card/QR/NFC) and receipt-printer integrations, and set up unattended operation with auto-boot and Device Admin lockdown.',
-    'Two airports · four units · about a year of unattended operation — after development, I handled the on-site setup, initial operation, and real-time response to field issues such as paper-outs and network drops, in Japan.',
+    'About five units across airports and other sites in Japan · about a year of unattended operation — after development, I handled the on-site setup, initial operation, and real-time response to field issues such as paper-outs and network drops, in Japan.',
   ],
   architectureCaptions: ['eSIM platform map — offline sales channel'],
   architectureNotes: [
@@ -104,7 +96,7 @@ export const en: ProjectText = {
   description:
     'An unattended eSIM kiosk. I led the Vue kiosk web and owned hardware-facing features of the Android app — printers, payment, and multilingual encoding.',
   overview: [
-    'A self-service kiosk that ran unattended for about a year on four units across two Japanese airports (Narita and Haneda), where travelers buy and issue eSIMs themselves. I implemented the kiosk flow — from selecting continent, country, and plan to payment, eSIM QR issuance, receipt printing, and email delivery. The eSIM catalog covers 30+ countries, but the kiosk itself is Japan-only (JPY) and takes card, QR, and NFC-tag payments through the terminal. After development, I also ran the initial on-site operation in Japan myself.',
+    'A self-service kiosk that ran unattended for about a year on about five units across airports and other sites in Japan, where travelers buy and issue eSIMs themselves. I implemented the kiosk flow — from selecting continent, country, and plan to payment, eSIM QR issuance, receipt printing, and email delivery. The eSIM catalog covers 30+ countries, but the kiosk itself is Japan-only (JPY) and takes card, QR, and NFC-tag payments through the terminal. After development, I also ran the initial on-site operation in Japan myself.',
     'The UI is a Vue 3 PWA — which I led as the primary contributor — wrapped in an Android (Kotlin) WebView app running on the hardware. The app foundation was built by the team; on top of it I owned and extended the hardware-facing features: printing, payment, encoding, and unattended-operation stability.',
     'In particular I auto-detected and supported both legacy and new receipt printers, handled Japanese/Korean multi-encoding (Shift-JIS ↔ UTF-8), payment-terminal status/error handling, real-time paper-low detection, and Wi-Fi auto-reconnect for unattended reliability — inspecting and supporting it in real time on-site in Japan.',
   ],
