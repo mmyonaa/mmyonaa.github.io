@@ -4,6 +4,10 @@
 //
 //   pnpm portfolio:pdf            # ko
 //   pnpm portfolio:pdf -- --lang=en
+//   pnpm portfolio:pdf -- --all   # 프로젝트 전부를 상세로 (public/portfolio-<lang>-full.pdf)
+//
+// 기본 판은 대표 프로젝트만 상세히 싣고 나머지는 한 쪽 목록으로 묶습니다.
+// 읽는 사람이 첫 쪽에서 대표 작업을 보게 하기 위해서이며, 전체 상세는 사이트가 맡습니다.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -15,7 +19,40 @@ import { portfolioExplainers, explainerStyles } from './lib/portfolio-explainers
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const lang = (process.argv.find((a) => a.startsWith('--lang=')) || '--lang=ko').slice(7)
+const full = process.argv.includes('--all')
 const CHROME = CHROME_BIN
+const SITE_URL = 'https://mmyonaa.github.io'
+
+// eSIM 세 프로젝트가 함께 쓰는 구조도의 캡션·설명 — 구조도와 첫 쪽 카드가 같은 문장을 씁니다.
+const esimShared =
+  lang === 'en'
+    ? {
+        caption: 'Shared eSIM architecture — sales service, kiosk, and admin',
+        note: 'The online service and kiosks sell products supplied through a shared backend. The admin manages products, inventory, orders, and settlement for both channels.',
+      }
+    : {
+        caption: 'eSIM 판매 서비스·키오스크·어드민 공통 구조',
+        note: '온라인 판매 서비스와 키오스크가 공유 백엔드를 통해 상품을 판매하고, 어드민에서 두 채널의 상품·재고·주문·정산을 관리합니다.',
+      }
+
+// 상세로 싣는 대표 프로젝트. 한 묶음이 프로젝트 여러 개면 번호를 03-1, 03-2 … 로 매깁니다.
+// 묶음의 title·period·team·description 은 첫 쪽 카드에만 쓰이고, 생략하면 첫 프로젝트 값을 씁니다.
+const FEATURED = [
+  { slugs: ['siem-ai'] },
+  { slugs: ['siem-web'] },
+  {
+    slugs: ['esim-service', 'esim-kiosk', 'esim-admin'],
+    title: lang === 'en' ? 'Global eSIM Platform · Sales Service, Kiosk, and Admin' : '글로벌 eSIM 플랫폼 · 판매 서비스·키오스크·어드민',
+    period: '2023.11 – 2025.05',
+    team:
+      lang === 'en'
+        ? 'Team · led the frontend and kiosk web app · core contributor on admin & middleware'
+        : '팀 협업 · 프론트엔드·키오스크 웹 주도 · 어드민·미들웨어 핵심 기여',
+    description: esimShared.note,
+    statsFrom: 'esim-kiosk',
+  },
+  { slugs: ['ai-workspace'] },
+]
 
 const t =
   lang === 'en'
@@ -31,6 +68,10 @@ const t =
         architecture: 'Architecture',
         links: 'Links',
         page: 'Portfolio',
+        featured: 'Featured projects',
+        others: 'Other projects',
+        othersDesc: 'Full write-ups and screens for these projects are on the portfolio site.',
+        skills: 'Skills',
       }
     : {
         docTitle: '포트폴리오',
@@ -44,6 +85,10 @@ const t =
         architecture: '아키텍처',
         links: '링크',
         page: '포트폴리오',
+        featured: '대표 프로젝트',
+        others: '그 밖의 프로젝트',
+        othersDesc: '아래 프로젝트의 상세 설명과 화면은 포트폴리오 사이트에서 볼 수 있습니다.',
+        skills: '기술',
       }
 
 const esc = (s) =>
@@ -117,12 +162,8 @@ function figure(src, caption, cls = '') {
           </figure>`
 }
 
-function projectSection(p, i) {
-  const shots = (p.images || []).map(asset).filter(Boolean).slice(0, 4)
-  // eSIM 전체 구조도는 판매 서비스에 한 번만 싣고 다른 두 프로젝트에서 참조합니다.
-  const sharedArchitecture = ['esim-kiosk', 'esim-admin'].includes(p.slug)
-  const archs = (sharedArchitecture ? [] : p.architectureImages || []).map(asset).filter(Boolean).slice(0, 2)
-  const links = [
+function projectLinks(p) {
+  return [
     p.link && { label: 'Live', url: p.link },
     p.repo && { label: 'Repository', url: p.repo },
     p.apiDocs && { label: 'API Docs', url: p.apiDocs },
@@ -130,14 +171,71 @@ function projectSection(p, i) {
     p.releases && { label: 'Releases', url: p.releases },
     ...(p.related || []),
   ].filter(Boolean)
+}
+
+const statList = (stats) =>
+  `<ul class="stats">${stats.map((s) => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join('')}</ul>`
+
+// 첫 쪽의 대표 프로젝트 카드 — 제목·역할·한 줄 설명·지표와 상세가 시작하는 쪽 번호.
+function featuredCard(g, bySlug) {
+  const first = bySlug[g.slugs[0]]
+  const source = bySlug[g.statsFrom || g.slugs[0]]
+  const stats = (source.stats || []).slice(0, 3)
+  return `<li class="feat">
+            <div class="feat__no">${g.no}</div>
+            <div class="feat__main">
+              <div class="feat__head">
+                <a class="feat__title" href="#project-${esc(first.slug)}">${esc(g.title || first.title)}</a>
+                <span class="toc__page" data-project="project-${esc(first.slug)}"></span>
+              </div>
+              <div class="feat__meta">${[g.period || first.period, g.team || first.team].filter(Boolean).map(esc).join(' · ')}</div>
+              <p class="feat__desc">${esc(g.description || first.description)}</p>
+              ${stats.length ? statList(stats) : ''}
+            </div>
+          </li>`
+}
+
+// 상세로 싣지 않는 프로젝트를 한 쪽 목록으로 — 기간·역할·한 줄 설명·지표·링크만.
+function othersSection(list, no) {
+  const item = (p) => {
+    const facts = [
+      ...(p.stats || []).slice(0, 3).map((s) => `${esc(s.value)} ${esc(s.label)}`),
+      ...projectLinks(p).slice(0, 2).map((l) => `${esc(l.label)} <a href="${esc(l.url)}">${esc(l.url.replace(/^https?:\/\//, ''))}</a>`),
+    ]
+    return `<div class="note other">
+              <div class="other__head"><span class="note__title">${esc(p.title)}</span><span class="other__period">${esc(p.period)}</span></div>
+              <div class="other__meta">${[p.team, p.status].filter(Boolean).map(esc).join(' · ')}</div>
+              <p class="note__body">${esc(p.description)}</p>
+              ${facts.length ? `<div class="other__facts">${facts.join(' · ')}</div>` : ''}
+            </div>`
+  }
+  return `
+    <section class="proj" id="project-others" data-title="${esc(t.others)}" data-number="${no}">
+      <header class="proj__head">
+        <div class="proj__no">${no}</div>
+        <div class="proj__headmain">
+          <h2 class="proj__title">${esc(t.others)}</h2>
+          <p class="proj__desc">${esc(t.othersDesc)} <a class="other__site" href="${SITE_URL}">${SITE_URL.replace(/^https?:\/\//, '')}</a></p>
+        </div>
+      </header>
+      <div class="block">${list.map(item).join('')}</div>
+    </section>`
+}
+
+function projectSection(p, no) {
+  const shots = (p.images || []).map(asset).filter(Boolean).slice(0, 4)
+  // eSIM 전체 구조도는 판매 서비스에 한 번만 싣고 다른 두 프로젝트에서 참조합니다.
+  const sharedArchitecture = ['esim-kiosk', 'esim-admin'].includes(p.slug)
+  const archs = (sharedArchitecture ? [] : p.architectureImages || []).map(asset).filter(Boolean).slice(0, 2)
+  const links = projectLinks(p)
 
   const block = (title, inner, cls = '') =>
     inner ? `<div class="block ${cls}"><h3 class="block__title">${title}</h3>${inner}</div>` : ''
 
   return `
-    <section class="proj" id="project-${esc(p.slug)}" data-title="${esc(p.title)}" data-number="${String(i + 1).padStart(2, '0')}">
+    <section class="proj" id="project-${esc(p.slug)}" data-title="${esc(p.title)}" data-number="${no}">
       <header class="proj__head">
-        <div class="proj__no">${String(i + 1).padStart(2, '0')}</div>
+        <div class="proj__no">${no}</div>
         <div class="proj__headmain">
           <h2 class="proj__title">${esc(p.title)}</h2>
           <div class="proj__period">${esc(p.period)}</div>
@@ -157,7 +255,7 @@ function projectSection(p, i) {
       ${block(
         t.metrics,
         p.stats?.length
-          ? `<ul class="stats">${p.stats.map(s => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join('')}</ul>` +
+          ? statList(p.stats) +
             (p.statsNote ? `<p class="stats-note">${esc(p.statsNote)}</p>` : '')
           : '',
         'metrics',
@@ -216,12 +314,8 @@ function projectSection(p, i) {
           ? archs
               .map((s, ai) => {
                 const commonEsim = p.slug === 'esim-service' && ai === 0
-                const caption = commonEsim
-                  ? (lang === 'en' ? 'Shared eSIM architecture — sales service, kiosk, and admin' : 'eSIM 판매 서비스·키오스크·어드민 공통 구조')
-                  : (p.architectureCaptions || [])[ai]
-                const note = commonEsim
-                  ? (lang === 'en' ? 'The online service and kiosks sell products supplied through a shared backend. The admin manages products, inventory, orders, and settlement for both channels.' : '온라인 판매 서비스와 키오스크가 공유 백엔드를 통해 상품을 판매하고, 어드민에서 두 채널의 상품·재고·주문·정산을 관리합니다.')
-                  : (p.architectureNotes || [])[ai]
+                const caption = commonEsim ? esimShared.caption : (p.architectureCaptions || [])[ai]
+                const note = commonEsim ? esimShared.note : (p.architectureNotes || [])[ai]
                 return (
                   `<div class="arch"${ai === 0 ? ` id="architecture-${esc(p.slug)}"` : ''}>` +
                   figure(s, caption, p.slug === 'bk-theater' ? 'shot--wide shot--compact' : 'shot--wide') +
@@ -238,6 +332,21 @@ function projectSection(p, i) {
 
 function html(content) {
   const { profile, contacts, skills, projects } = content
+  const pad = (n) => String(n).padStart(2, '0')
+  const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]))
+  // 상세로 싣는 순서와 번호. --all 이면 콘텐츠 순서 그대로 전부.
+  const groups = (full ? projects.map((p) => ({ slugs: [p.slug] })) : FEATURED).map((g, i) => ({ ...g, no: pad(i + 1) }))
+  const detailed = groups.flatMap((g) =>
+    g.slugs.map((slug, k) => ({ p: bySlug[slug], no: g.slugs.length > 1 ? `${g.no}-${k + 1}` : g.no })),
+  )
+  const shown = new Set(detailed.map((d) => d.p.slug))
+  const others = projects.filter((p) => !shown.has(p.slug))
+  const skillsBlock = `<div class="cover__skills">${skills
+    .map(
+      (s) =>
+        `<div class="skillgroup"><div class="skillgroup__cat">${esc(s.category)}</div><div class="skillgroup__items">${esc(s.items.join(' · '))}</div></div>`,
+    )
+    .join('')}</div>`
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -280,6 +389,28 @@ function html(content) {
       .toc__no { font-family: var(--mono); font-size: 9.5px; color: var(--gold); width: 20px; flex-shrink: 0; }
       .toc__name { font-weight: 600; }
       .toc__period { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--faint); white-space: nowrap; }
+
+      /* ---------- 첫 쪽 대표 프로젝트 · 그 밖의 프로젝트 ---------- */
+      .feats { margin-top: 4px; list-style: none; }
+      .feat { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .feat__no { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--gold); padding-top: 2px; width: 18px; flex-shrink: 0; }
+      .feat__main { flex: 1; min-width: 0; }
+      .feat__head { display: flex; align-items: baseline; gap: 8px; }
+      .feat__title { font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+      .feat__meta { margin-top: 2px; font-size: 9.5px; color: var(--gold); line-height: 1.5; }
+      .feat__desc { margin-top: 4px; font-size: 10.5px; line-height: 1.5; color: var(--dim); word-break: keep-all; }
+      .feat .stats { margin: 6px 0 0; gap: 6px; }
+      .feat .stats li { padding: 4px 8px; text-align: left; display: flex; align-items: baseline; gap: 5px; }
+      .feat .stats b { font-size: 11.5px; }
+      .feat .stats span { margin-top: 0; }
+      .toc__more { display: flex; align-items: baseline; padding: 8px 0 0 28px; font-size: 11px; font-weight: 600; }
+      .other { padding: 7px 0; margin-bottom: 0; border-bottom: 1px dotted var(--line); }
+      .other__head { display: flex; align-items: baseline; gap: 8px; }
+      .other__period { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--faint); white-space: nowrap; }
+      .other__meta { margin-top: 1px; font-size: 9.5px; color: var(--gold); }
+      .other .note__body { line-height: 1.5; }
+      .other__facts { margin-top: 3px; font-size: 9.5px; line-height: 1.5; color: var(--dim); overflow-wrap: anywhere; }
+      .other__facts a, .other__site { text-decoration: underline; text-underline-offset: 3px; }
 
       /* ---------- 프로젝트 ---------- */
       .proj { padding-top: 2mm; }
@@ -371,25 +502,29 @@ function html(content) {
           .map((c) => `<a href="${esc(c.href)}">${esc(c.label)} · ${esc(c.href.replace(/^https?:\/\//, '').replace(/^mailto:/, ''))}</a>`)
           .join('')}</div>
 
-        <div class="cover__skills">${skills
-          .map(
-            (s) =>
-              `<div class="skillgroup"><div class="skillgroup__cat">${esc(s.category)}</div><div class="skillgroup__items">${esc(s.items.join(' · '))}</div></div>`,
-          )
-          .join('')}</div>
-
+        ${
+          full
+            ? `${skillsBlock}
         <nav class="toc">
           <h2 class="toc__title">${esc(t.contents)}</h2>
-          <ul class="toc__list">${projects
+          <ul class="toc__list">${detailed
             .map(
-              (p, i) =>
-                `<li><span class="toc__no">${String(i + 1).padStart(2, '0')}</span><a class="toc__name" href="#project-${esc(p.slug)}">${esc(p.title)}</a><span class="toc__page" data-project="project-${esc(p.slug)}"></span></li>`,
+              ({ p, no }) =>
+                `<li><span class="toc__no">${no}</span><a class="toc__name" href="#project-${esc(p.slug)}">${esc(p.title)}</a><span class="toc__page" data-project="project-${esc(p.slug)}"></span></li>`,
             )
             .join('')}</ul>
+        </nav>`
+            : `<nav class="toc">
+          <h2 class="toc__title">${esc(t.featured)}</h2>
+          <ul class="feats">${groups.map((g) => featuredCard(g, bySlug)).join('')}</ul>
+          <div class="toc__more"><a href="#project-others">${pad(groups.length + 1)} · ${esc(t.others)} (${others.length})</a><span class="toc__page" data-project="project-others"></span></div>
         </nav>
+        ${skillsBlock}`
+        }
       </section>
 
-      ${projects.map(projectSection).join('\n')}
+      ${detailed.map(({ p, no }) => projectSection(p, no)).join('\n')}
+      ${others.length ? othersSection(others, pad(groups.length + 1)) : ''}
     </div>
     <script>${readFileSync(resolve(root, 'scripts/lib/paginate-portfolio.js'), 'utf8')}</script>
   </body>
@@ -402,8 +537,8 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 const mod = await server.ssrLoadModule(`/src/content/${lang}.ts`)
 await server.close()
 
-const htmlPath = resolve(root, `docs/portfolio${lang === 'en' ? '-en' : ''}.html`)
-const pdfPath = resolve(root, `public/portfolio-${lang}.pdf`)
+const htmlPath = resolve(root, `docs/portfolio${lang === 'en' ? '-en' : ''}${full ? '-full' : ''}.html`)
+const pdfPath = resolve(root, `public/portfolio-${lang}${full ? '-full' : ''}.pdf`)
 writeFileSync(htmlPath, html(mod[lang]))
 console.log(`html  → ${htmlPath}`)
 
