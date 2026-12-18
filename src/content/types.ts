@@ -46,6 +46,11 @@ export interface AboutLanguageItem {
   level: string
 }
 
+export interface AboutCertificationItem {
+  name: string
+  detail: string // 발급 기관 · 취득 시기
+}
+
 export interface AboutDetail {
   intro: string
   timelineNote: string // 레인 차트 캡션
@@ -54,6 +59,7 @@ export interface AboutDetail {
   timeline: AboutTimelineItem[]
   activities: AboutTimelineItem[]
   education: AboutEducationItem[]
+  certifications: AboutCertificationItem[]
   languages: AboutLanguageItem[]
 }
 

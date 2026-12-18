@@ -114,6 +114,7 @@ export const siteKo: SiteText = {
         ],
       },
     ],
+    certifications: [{ name: '정보처리기사', detail: '한국산업인력공단 · 2026.12 취득' }],
     languages: [
       { name: '한국어', level: '모국어' },
       { name: 'English', level: '업무 회화 · 영문 제품 데모·발표' },
@@ -226,6 +227,7 @@ export const siteEn: SiteText = {
         ],
       },
     ],
+    certifications: [{ name: 'Engineer Information Processing', detail: 'Korean national certification (정보처리기사) · HRD Korea · Dec 2026' }],
     languages: [
       { name: 'Korean', level: 'Native' },
       { name: 'English', level: 'Working proficiency · product demos & presentations in English' },

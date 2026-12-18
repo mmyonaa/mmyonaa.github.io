@@ -4,6 +4,7 @@ import { profile, about, aboutDetail, skills, contacts } from '../data'
 import CareerTimeline from './CareerTimeline.vue'
 
 const education = computed(() => aboutDetail.value.education)
+const certifications = computed(() => aboutDetail.value.certifications)
 const languages = computed(() => aboutDetail.value.languages)
 </script>
 
@@ -138,6 +139,18 @@ const languages = computed(() => aboutDetail.value.languages)
             </div>
           </li>
         </ul>
+      </section>
+
+      <section v-if="certifications.length" class="about-detail__section">
+        <h2 class="about-detail__heading reveal">Certifications</h2>
+        <div class="about-detail__skills">
+          <div v-for="c in certifications" :key="c.name" class="skillgroup reveal">
+            <span class="skillgroup__cat">{{ c.name }}</span>
+            <ul class="skillgroup__list">
+              <li>{{ c.detail }}</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section v-if="languages.length" class="about-detail__section">
