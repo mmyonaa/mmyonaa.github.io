@@ -74,7 +74,7 @@ const projectBase: ProjectBase[] = [
   {
     slug: 'siem-ai',
     period: '2025.09 –',
-    tags: ['Fastify', 'TypeScript', 'AI SDK', 'LiteLLM', 'Multi-provider LLM', 'Kafka', 'OpenSearch', 'OCSF', 'Redis', 'BullMQ', 'Prisma', 'PostgreSQL', 'Grafana'],
+    tags: ['Fastify', 'TypeScript', 'AI SDK', 'LiteLLM', 'Kafka', 'OpenSearch', 'OCSF', 'Redis', 'BullMQ', 'Prisma', 'PostgreSQL', 'Grafana'],
     link: '',
     company: '',
     repo: '',

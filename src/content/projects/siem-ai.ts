@@ -24,7 +24,7 @@ export const ko: ProjectText = {
   "techNotes": [
     {
       "title": "수집 계층과 분석 워커 분리",
-      "body": "별도 계층에서 여러 보안 벤더의 이벤트를 OCSF로 정규화하고 Kafka를 거쳐 OpenSearch에 적재합니다. 저는 Redis 큐 이후의 분석 파이프라인을 개발했습니다. 입력 규격과 분석 처리를 분리해 분석 워커를 독립적으로 증설할 수 있도록 구성했습니다."
+      "body": "별도 계층에서 여러 보안 벤더의 이벤트를 OCSF로 정규화하고 Kafka를 거쳐 OpenSearch에 적재합니다. 저는 Kafka에서 이벤트를 읽어 Redis 큐에 넣는 소비자와 큐 이후의 분석 파이프라인을 개발했습니다. 입력 규격과 분석 처리를 분리해 분석 워커를 독립적으로 증설할 수 있도록 구성했습니다."
     },
     {
       "title": "분석 근거 수집과 LLM 추론 분리",
@@ -68,7 +68,7 @@ export const en: ProjectText = {
   "presentationNote": "Slides from presentations introducing the SIEM solution to enterprise clients. Structured around the product overview, core capabilities, and business value, I delivered the presentations, demos, and Q&A myself in Korean and English. I designed an end-to-end demo scenario — threat detection → automated AI analysis → host isolation response → multilingual report generation — to show the product’s real operational flow.",
   "overview": [
     "The AI server of a SIEM platform developed by a team of no more than ten people. I independently designed and developed the multi-agent orchestrator, LiteLLM gateway, and multi-tenant model management.",
-    "Input consists of security event data collected from multiple vendors such as CrowdStrike, SentinelOne, and Cortex. Other team members developed OCSF normalization, Kafka ingestion, and OpenSearch indexing. I built the analysis pipeline consuming that data via Redis jobs and conducted client demonstrations using that data.",
+    "Input consists of security event data collected from multiple vendors such as CrowdStrike, SentinelOne, and Cortex. Other team members developed OCSF normalization, Kafka ingestion, and OpenSearch indexing. I built the consumer that moves those events from Kafka into a Redis queue and the analysis pipeline downstream of it, and conducted client demonstrations using that data.",
     "Incidents pulled off the queue are processed by eight role-specific agents in a fixed order. Triage sets the execution scope, IOC/MITRE/Network analysis runs in parallel, and Correlation synthesizes the result as a kill-chain graph, threat score (0–100), and confidence. Compliance analysis (ISMS-P, ISO 27001, GDPR) runs in the background.",
     "I consolidated scattered per-provider LLM calls onto a single LiteLLM (OpenAI-compatible) gateway path, with per-tenant model management and BYOK isolation on top. Analysis results stream in real time over SSE, and reports are generated via async BullMQ/Redis jobs."
   ],
@@ -82,7 +82,7 @@ export const en: ProjectText = {
   "techNotes": [
     {
       "title": "Collected data integration → automated analysis pipeline",
-      "body": "A separately developed layer normalizes multi-vendor security telemetry into OCSF, ingests it over Kafka, and indexes it in OpenSearch. I built the downstream pipeline that takes this data and sends Redis jobs through multi-agent analysis, separating analysis workers from ingestion."
+      "body": "A separately developed layer normalizes multi-vendor security telemetry into OCSF, ingests it over Kafka, and indexes it in OpenSearch. I built the consumer that reads these events from Kafka into a Redis queue and the downstream pipeline that runs the queued jobs through multi-agent analysis, separating analysis workers from ingestion."
     },
     {
       "title": "Multi-agent analysis pipeline (8 role-specific agents)",
