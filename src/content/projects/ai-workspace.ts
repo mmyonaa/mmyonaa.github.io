@@ -4,15 +4,15 @@ export const ko: ProjectText = {
   stats: [
     { value: '120+', label: '커밋 · 3개월간 개선' },
     { value: '약 1/3', label: '쓰지 않는 도구를 끄면 줄어드는 세션 시작 토큰' },
-    { value: '9곳', label: '최근 30일간 함께 쓴 프로젝트 · 세션 56개' },
+    { value: '약 1/4', label: 'AI 세션 여러 개를 동시에 돌린 시간 · 이 저장소 기준' },
   ],
-  statsNote: '커밋은 2026.11 기준 · 세션 시작 토큰은 항목별 추정치 · 프로젝트·세션은 2026.11.22 – 12.22 작업 기록',
+  statsNote: '커밋은 2026.11 기준 · 세션 시작 토큰은 항목별 추정치 · 병행 시간은 2026.10 측정',
   team: '1인 · 개인 작업 환경',
   status: '매일 사용 중',
   title: 'AI 작업 환경 · 반복 지시를 스킬과 규칙으로',
   description:
     'AI 코딩 도구(Claude Code)를 기본 설정으로 쓰지 않고, 반복해서 지시하던 절차와 규칙을 스킬과 공통 규칙으로 정리해 적은 지시와 적은 토큰으로 일하도록 맞춘 작업 환경입니다. 설계와 판단은 제가 맡고, AI가 만든 변경은 검토·검증한 뒤 반영합니다. 2026년 8월부터 매일 쓰면서 고치고 있습니다.',
-  imageNote: '첫 장은 실제 작업 기록 대시보드 화면입니다. 업무 저장소 이름은 바꾸고 실시간 명령 열은 흐리게 가렸습니다. 저장소가 비공개라 작업 흐름과 토큰 구성은 그림으로 옮겼습니다.',
+  imageNote: '첫 장은 작업 기록 대시보드에서 이 작업 환경 저장소의 최근 30일 기록을 캡처한 것으로, 세션 제목과 실시간 명령은 흐리게 가렸습니다. 저장소가 비공개라 작업 흐름과 토큰 구성은 그림으로 옮겼습니다.',
   overview: [
     '업무와 개인 프로젝트에서 AI 코딩 도구를 매일 씁니다. 쓰다 보니 세 가지 비용이 보였습니다. 세션마다 같은 지시를 반복하고, 세션이 바뀌면 맥락을 다시 설명하고, 쓰지 않는 도구의 설명이 매번 컨텍스트를 차지했습니다. 이 셋을 줄이려고 작업 방식을 스킬과 규칙으로 옮기고, 세션이 시작할 때 드는 토큰을 재서 관리합니다.',
     '개인 설정과 업무 맥락이 섞여 있어 저장소는 비공개입니다. 같은 방식을 적용한 공개 저장소의 설정은 링크에서 볼 수 있습니다.',
@@ -58,15 +58,15 @@ export const en: ProjectText = {
   stats: [
     { value: '120+', label: 'Commits · three months of refinement' },
     { value: '~1/3', label: 'Session-start tokens saved by switching off unused tools' },
-    { value: '9', label: 'Projects in the last 30 days · 56 sessions' },
+    { value: '~1/4', label: 'Time spent running parallel AI sessions' },
   ],
-  statsNote: 'Commits as of Nov 2026 · session-start tokens are per-item estimates · projects and sessions from the activity record, Nov 22 – Dec 22, 2026',
+  statsNote: 'Commits as of Nov 2026 · session-start tokens are per-item estimates · parallel time measured Oct 2026 in this environment’s own repository',
   team: 'Solo · personal working environment',
   status: 'In daily use',
   title: 'AI Working Environment · Repeated Instructions as Skills and Rules',
   description:
     'Rather than using an AI coding tool (Claude Code) with its defaults, I turned the procedures and rules I kept repeating into skills and shared rules, so the work takes fewer instructions and fewer tokens. I own the design and the decisions; changes the AI makes are reviewed and verified before they go in. In daily use and under revision since August 2026.',
-  imageNote: 'The first image is the actual activity dashboard, with work repository names replaced and the live command column blurred. The repository is private, so the work cycle and token breakdown are shown as diagrams.',
+  imageNote: 'The first image is a screenshot of the activity dashboard showing this environment’s own repository over the last 30 days, with session titles and live commands blurred. The repository is private, so the work cycle and token breakdown are shown as diagrams.',
   overview: [
     'I use an AI coding tool every day, at work and on personal projects. Three costs became visible along the way: repeating the same instructions in every session, re-explaining context whenever a session changed, and descriptions of tools I was not using taking up context every time. To cut all three, I moved my working method into skills and rules, and I measure and manage the tokens a session spends at startup.',
     'The repository mixes personal settings with work context, so it stays private. The links show the settings of public repositories that follow the same approach.',
