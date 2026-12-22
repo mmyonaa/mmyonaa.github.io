@@ -1,5 +1,9 @@
 // 이미지 고유 크기 [width, height] — scripts/image-dims.mjs 가 생성. 직접 고치지 않는다.
 export const imageDims: Record<string, [number, number]> = {
+  '/projects/ai-workspace/ai-workspace-activity-en-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-activity-en.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-activity-light.webp': [1600, 1100],
+  '/projects/ai-workspace/ai-workspace-activity.webp': [1600, 1100],
   '/projects/ai-workspace/ai-workspace-cycle-en-light.webp': [1600, 1100],
   '/projects/ai-workspace/ai-workspace-cycle-en.webp': [1600, 1100],
   '/projects/ai-workspace/ai-workspace-cycle-light.webp': [1600, 1100],

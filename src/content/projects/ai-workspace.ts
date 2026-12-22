@@ -12,7 +12,7 @@ export const ko: ProjectText = {
   title: 'AI 작업 환경 · 반복 지시를 스킬과 규칙으로',
   description:
     'AI 코딩 도구(Claude Code)를 기본 설정으로 쓰지 않고, 반복해서 지시하던 절차와 규칙을 스킬과 공통 규칙으로 정리해 적은 지시와 적은 토큰으로 일하도록 맞춘 작업 환경입니다. 2026년 8월부터 매일 쓰면서 고치고 있습니다.',
-  imageNote: '저장소가 비공개라 화면 대신 작업 흐름과 토큰 구성을 그림으로 옮겼습니다.',
+  imageNote: '첫 장은 실제 작업 기록 대시보드 화면입니다. 업무 저장소 이름은 바꾸고 실시간 명령 열은 흐리게 가렸습니다. 저장소가 비공개라 작업 흐름과 토큰 구성은 그림으로 옮겼습니다.',
   overview: [
     '업무와 개인 프로젝트에서 AI 코딩 도구를 매일 씁니다. 쓰다 보니 세 가지 비용이 보였습니다. 세션마다 같은 지시를 반복하고, 세션이 바뀌면 맥락을 다시 설명하고, 쓰지 않는 도구의 설명이 매번 컨텍스트를 차지했습니다. 이 셋을 줄이려고 작업 방식을 스킬과 규칙으로 옮기고, 세션이 시작할 때 드는 토큰을 재서 관리합니다.',
     '개인 설정과 업무 맥락이 섞여 있어 저장소는 비공개입니다. 같은 방식을 적용한 공개 저장소의 설정은 링크에서 볼 수 있습니다.',
@@ -40,6 +40,10 @@ export const ko: ProjectText = {
       body: '한 저장소에서 세션 여러 개를 동시에 돌립니다. 이 작업 환경 저장소에서는 활동 시간의 약 4분의 1이 그랬습니다. 세션끼리 맡을 범위를 먼저 주고받고, 같은 작업 폴더를 쓰는 세션이 있을 때만 푸시 전에 알림이 뜹니다.',
     },
     {
+      title: '작업 기록 대시보드',
+      body: '이 맥에서 돈 모든 세션의 기록을 읽어 프로젝트·세션별 도구 호출, 토큰, 시간을 한 화면에 모으는 로컬 대시보드를 만들었습니다. 최근 30일(2026.11.22 – 12.22) 동안 9개 프로젝트, 56개 세션에서 도구 호출이 약 2만 2천 번이었고, 그중 셸이 44%였습니다. 한 세션에서 같은 파일을 여러 번 다시 읽은 호출도 따로 세어, 어디서 토큰이 새는지 기록을 보고 고칩니다.',
+    },
+    {
       title: '조사하고, 쓰면서 고친다',
       body: '외부 방법론과 다른 에이전트 도구를 조사해 반영할 것을 골랐습니다. 두 번 모두 새 스킬을 만들지 않고 기존 스킬을 보강하는 쪽으로 정했습니다. 쓰면서 예상과 달랐던 일은 기록해 두고, 알림 4건이 모두 불필요했던 훅은 발동 조건을 좁혔습니다.',
     },
@@ -58,7 +62,7 @@ export const en: ProjectText = {
   title: 'AI Working Environment · Repeated Instructions as Skills and Rules',
   description:
     'Rather than using an AI coding tool (Claude Code) with its defaults, I turned the procedures and rules I kept repeating into skills and shared rules, so the work takes fewer instructions and fewer tokens. In daily use and under revision since August 2026.',
-  imageNote: 'The repository is private, so these diagrams of the work cycle and token breakdown stand in for screens.',
+  imageNote: 'The first image is the actual activity dashboard, with work repository names replaced and the live command column blurred. The repository is private, so the work cycle and token breakdown are shown as diagrams.',
   overview: [
     'I use an AI coding tool every day, at work and on personal projects. Three costs became visible along the way: repeating the same instructions in every session, re-explaining context whenever a session changed, and descriptions of tools I was not using taking up context every time. To cut all three, I moved my working method into skills and rules, and I measure and manage the tokens a session spends at startup.',
     'The repository mixes personal settings with work context, so it stays private. The links show the settings of public repositories that follow the same approach.',
@@ -84,6 +88,10 @@ export const en: ProjectText = {
     {
       title: 'Running sessions in parallel',
       body: 'I run several sessions in the same repository at once — about a quarter of the active time in this environment’s own repository. Sessions exchange what each will take on first, and a notice before pushing appears only when another session shares the same working folder.',
+    },
+    {
+      title: 'Activity dashboard',
+      body: 'I built a local dashboard that reads the records of every session on this machine and gathers tool calls, tokens and time per project and per session on one screen. Over the 30 days from November 22 to December 22, 2026, there were about 22,000 tool calls across 9 projects and 56 sessions, 44% of them shell commands. It also counts calls that reread the same file several times within one session, so I can find where tokens leak by looking at the record.',
     },
     {
       title: 'Research, then revise through use',
