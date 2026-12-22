@@ -25,7 +25,8 @@ export const ko: ProjectText = {
   "title": "daily.quiz · 자격증 문제 연습장",
   "description": "정보처리기사·정보보안기사의 필기와 실기 문항을 풀고 채점·해설을 확인하는 학습 사이트입니다.",
   "overview": [
-    "blog-mcp의 개념 글을 바탕으로 LLM이 생성한 필기 1,028문항·실기 208문항과 주제 138개를 제공합니다. 연습·모의고사·오답 복습·암기 노트를 홈에서 고르고, 해설에서 관련 개념 글로 이동할 수 있으며, 출제·채점은 브라우저에서 처리합니다."
+    "blog-mcp의 개념 글을 바탕으로 LLM이 생성한 필기 1,028문항·실기 208문항과 주제 138개를 제공합니다. 연습·모의고사·오답 복습·암기 노트를 홈에서 고르고, 해설에서 관련 개념 글로 이동할 수 있으며, 출제·채점은 브라우저에서 처리합니다.",
+    "직접 이 사이트로 두 시험을 준비해 정보처리기사를 취득했고(2026.12), 정보보안기사는 필기에 합격했습니다."
   ],
   "highlights": [
     "실기 단답의 표기 정규화와 허용 답안 기반 자동 채점",
@@ -96,9 +97,10 @@ export const en: ProjectText = {
   description:
     'A static practice ground for two Korean IT certifications — multiple-choice written exams and short-answer practical exams with instant grading and explanations. A sister project to the blog-mcp blog: each explanation links back to the concept post.',
   overview: [
-    'A sister project built so the concept posts blog-mcp publishes daily do not end at "read and done." The same topics come back as questions, and a wrong answer leads from the explanation to the blog post. It currently holds 994 written questions (515 + 479 across the two exams), 154 practical questions, 137 concept topics, and 80 memo cards.',
+    'A sister project built so the concept posts blog-mcp publishes daily do not end at "read and done." The same topics come back as questions, and a wrong answer leads from the explanation to the blog post. It currently holds 1,028 written questions, 208 practical questions, 138 concept topics, and 80 memo cards.',
     'It runs without a server. Questions, answers, and explanations are baked into HTML at build time, and generating and grading a set happens entirely in the browser. Only user data (bookmarks, wrong-answer history) lives in Supabase, behind Google sign-in and RLS isolation per user. The question bank sits behind an Astro content collection with a zod schema as the publish gate — a question that breaks the schema or points at a nonexistent topic fails the build.',
     'Two axes were genuinely hard: grading free-form practical answers with no choices to compare against, and opening two exams with different formats through a single set of screens.',
+    'I prepared for both exams on it myself — earning the Engineer Information Processing certification (Dec 2026) and passing the written exam for Engineer Information Security.',
   ],
   highlights: [
     '1,028 written and 208 practical questions, 138 concept topics — LLM-generated from the blog concept posts',
@@ -127,7 +129,7 @@ export const en: ProjectText = {
     },
     {
       title: 'A second notebook — memo cards and mask mode',
-      body: 'The concept notes are where you read why; the memo notes are where only the values to memorize live. Prose is dropped entirely in favor of mnemonics, comparison tables, step flows, layer stacks, and tiles across 79 cards. Cards do not carry an exam or area directly either — they inherit both from the concept topic, so one body of text stands in 94 slots across the two exams instead of being copied per exam. Mask mode covers the memorized values like a red sheet and reveals them one tap at a time, and a per-card "memorized" flag is stored apart from the wrong-answer notebook: it is a user declaration, not a grade, and mixing it in would blur what "N to review today" means.',
+      body: 'The concept notes are where you read why; the memo notes are where only the values to memorize live. Prose is dropped entirely in favor of mnemonics, comparison tables, step flows, layer stacks, and tiles across 80 cards. Cards do not carry an exam or area directly either — they inherit both from the concept topic, so one body of text stands in 94 slots across the two exams instead of being copied per exam. Mask mode covers the memorized values like a red sheet and reveals them one tap at a time, and a per-card "memorized" flag is stored apart from the wrong-answer notebook: it is a user declaration, not a grade, and mixing it in would blur what "N to review today" means.',
     },
     {
       title: 'Coupling with the blog — public artifacts, no API',
