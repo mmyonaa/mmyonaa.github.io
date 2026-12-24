@@ -82,7 +82,7 @@ export const siteKo: SiteText = {
         period: '2026.05 – 07',
         title: '고객사 대상 제품 프레젠테이션',
         shortLabel: '고객사 제품 발표',
-        body: '고객사 3개사를 대상으로 SIEM 제품을 한국어·영문으로 발표 (글로벌 IT 기업, 대기업 계열사, 국내 대기업). 국·영문 발표 자료와 데모 시나리오를 직접 제작했습니다.',
+        body: '고객사 3개사를 대상으로 SIEM 제품을 월 1회씩 발표했습니다 — 글로벌 IT 기업, 대기업 계열사(영문), 국내 대기업. 국·영문 발표 자료와 데모 시나리오를 직접 만들어 발표를 진행했습니다. 이 세 번을 시작으로 2026년 12월까지 고객사·협력사 대상 제품 발표를 모두 6회(한국어 5회 · 영문 1회) 진행했습니다.',
       },
       {
         period: '2026.03',
@@ -195,7 +195,7 @@ export const siteEn: SiteText = {
         period: '2026.05 – 07',
         title: 'Client Product Presentations',
         shortLabel: 'Client demos',
-        body: 'Presented and demoed the SIEM product to three enterprise clients in Korean and English (a global IT firm, a large-enterprise affiliate, and a major Korean conglomerate). I authored the decks in both languages and built the demo scenario.',
+        body: 'Presented the SIEM product to three enterprise clients, one a month — a global IT firm, a large-enterprise affiliate (in English), and a major Korean enterprise. I authored the decks in both languages, built the demo scenario, and delivered the presentations. Counting the later ones through December 2026, I have given six product presentations to customers and partners (five in Korean, one in English).',
       },
       {
         period: '2026.03',
