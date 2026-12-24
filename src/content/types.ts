@@ -5,6 +5,7 @@ export interface Profile {
   fullName: string // 히어로·About 상세에 쓰는 전체 이름 (언어별)
   role: string
   tagline: string
+  taglineLines: string[] // 첫 화면에 쓰는 tagline 의 줄 나눔 — 이어 붙이면 tagline 과 같은 문장이다
   location: string
   email: string
   resumeUrl: string
@@ -93,6 +94,66 @@ export interface SystemMap {
   layers: string[] // 층 라벨 (위 → 아래 순서)
   nodes: SystemNode[]
   edges: SystemEdge[]
+}
+
+// 랜딩 Works 패널의 움직이는 구성도 (프로젝트 slug 단위로 flows.ts 에 정의).
+// 좌표는 size 로 정한 설계 칸 기준이고, 시각은 한 바퀴 5초를 기준으로 한 초다(재생 속도는 컴포넌트가 정한다).
+export type FlowText = string | { ko: string; en: string }
+
+export interface FlowNode {
+  id: string
+  label: FlowText
+  sub?: string // 부제 (기술 스택 등)
+  x: number // 중심
+  y: number
+  w: number
+  h?: number // 생략하면 FlowSpec.nodeH
+  current?: boolean // 이 프로젝트 자신
+  dashed?: boolean // 조건부·백그라운드 단계
+  lit?: [number, number][] // 켜지는 구간들
+}
+
+export interface FlowEdge {
+  id: string
+  from: string // FlowNode.id 또는 'screen'
+  to: string
+  dir: 'h' | 'v' // h: 오른쪽 변 → 왼쪽 변, v: 아랫변 → 윗변
+  a?: number // 출발점을 변을 따라 옮기는 양
+  b?: number // 도착점을 변을 따라 옮기는 양
+  flow?: boolean // 늘 흐르는 점선을 겹쳐 그린다
+}
+
+export interface FlowPacket {
+  edge: string // FlowEdge.id
+  t: [number, number]
+  reverse?: boolean
+}
+
+export interface FlowStep {
+  t: [number, number]
+  label: string
+  caption: { ko: string; en: string }
+}
+
+export interface FlowTag {
+  x: number
+  y: number
+  text: string
+  align?: 'start' | 'middle' | 'end'
+  gold?: boolean
+}
+
+export interface FlowSpec {
+  size: [number, number]
+  nodeH: number
+  head: string // 왼쪽 위 한 줄
+  note: FlowText // 오른쪽 위 한 줄
+  screen?: { x: number; y: number; w: number; h: number; label: string } // 프로젝트 화면 한 장을 넣는 창틀 (중심 기준)
+  tags?: FlowTag[]
+  nodes: FlowNode[]
+  edges: FlowEdge[]
+  packets: FlowPacket[]
+  steps: FlowStep[]
 }
 
 export interface Project {

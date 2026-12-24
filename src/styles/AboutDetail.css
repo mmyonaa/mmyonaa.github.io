@@ -14,7 +14,7 @@
 /* ---------- layout ---------- */
 /* 제목 크기·본문 폭은 아카이브(.archive__wrap · .archive__title)와 같게 둔다 */
 .about-detail .detail__wrap {
-  max-width: 1180px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 70px 40px 120px;
 }
@@ -22,9 +22,10 @@
 .about-detail__title {
   margin: 14px 0 0;
   font-weight: 500;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  word-break: keep-all;
 }
 
 .about-detail__role {
@@ -147,13 +148,14 @@
 
 .about-detail__heading {
   margin: 0 0 36px;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  /* 구획 머리: 위에 굵은 괘선, 그 아래 제목 — 홈의 섹션 머리줄과 같은 결 */
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
 }
 
 /* principles */
@@ -297,15 +299,19 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 0;
 }
 
+/* 알약 대신 가운뎃점으로 잇는 한 줄 */
 .skillgroup__list li {
-  font-size: 0.78rem;
-  color: var(--dim);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.skillgroup__list li:not(:last-child)::after {
+  content: '·';
+  margin: 0 9px;
+  color: var(--faint);
 }
 
 /* next / footer link */

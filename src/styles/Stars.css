@@ -6,3 +6,8 @@
   z-index: 0;
   pointer-events: none;
 }
+
+/* 밝은 테마는 종이 같은 맨 바탕으로 둔다 */
+:root[data-theme='light'] .stars {
+  display: none;
+}

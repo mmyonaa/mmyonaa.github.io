@@ -58,3 +58,10 @@
     transform: none;
   }
 }
+
+/* 넓은 화면에서는 아래에 계기판 판독값 띠가 있어 그 위로 올린다 */
+@media (min-width: 1024px) {
+  .to-top {
+    bottom: 60px;
+  }
+}

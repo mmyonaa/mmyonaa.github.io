@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { profile } from '../data'
 import { BLOG_URL } from '../content/shared'
 import { openCommand, cmdKLabel } from '../command'
+import { pastLanding } from '../landing'
 import ThemeToggle from './ThemeToggle.vue'
 import LanguageToggle from './LanguageToggle.vue'
 
@@ -42,7 +43,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header :class="['nav', { 'nav--scrolled': scrolled, 'nav--open': menuOpen }]">
+  <!-- 첫 화면에는 자체 메뉴가 있어 헤더를 감춘다. 감춘 동안에는 포커스도 받지 않는다 -->
+  <header :class="['nav', { 'nav--scrolled': scrolled, 'nav--open': menuOpen, 'nav--away': !pastLanding }]" :inert="!pastLanding">
     <div class="nav__inner">
       <a href="#top" class="nav__brand">{{ profile.name.toLowerCase() }}<span>_</span></a>
       <div class="nav__right">

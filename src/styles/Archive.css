@@ -6,7 +6,7 @@
 }
 
 .archive__wrap {
-  max-width: 1180px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 70px 40px 120px;
 }
@@ -14,9 +14,10 @@
 .archive__title {
   margin: 14px 0 0;
   font-weight: 500;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  word-break: keep-all;
 }
 
 .archive__count {
@@ -29,7 +30,7 @@
 /* 표는 자기 컨테이너 안에서만 가로 스크롤 */
 .archive__scroll {
   overflow-x: auto;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
 }
 
 .archive__table {
@@ -152,20 +153,23 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 0;
 }
 
+/* 알약 대신 가운뎃점으로 잇는 한 줄 */
 .archive__tags li {
-  font-size: 0.74rem;
-  color: var(--dim);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.archive__tags li:not(:last-child)::after {
+  content: '·';
+  margin: 0 9px;
+  color: var(--faint);
 }
 
 .archive__tags li.is-more {
-  border-style: dashed;
-  color: var(--faint);
+  color: var(--dim);
 }
 
 .archive__links {

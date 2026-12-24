@@ -13,7 +13,7 @@
       content="임현아(Hyonah Lim) · 풀스택 개발자 포트폴리오. Vue · Next.js · TypeScript · Koa · Fastify · PostgreSQL 기반의 웹 서비스와 AI · 보안 프로젝트를 설계·개발합니다."
     />
     <!-- 테마 토글이 있으므로 src/theme.ts 가 media 없는 쪽을 현재 테마 값으로 갱신한다 -->
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#f4f2ea" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ea" />
     <meta
       name="google-site-verification"
@@ -77,19 +77,19 @@
     <meta name="twitter:image" content="https://mmyonaa.github.io/og-image.png" />
     <meta name="twitter:image:alt" content="Hyonah Lim · Full-stack Developer — portfolio" />
 
-    <!-- 서체는 자가 호스팅(public/fonts, src/fonts.css). 첫 화면에 쓰는 두 파일만 미리 받는다 -->
-    <link rel="preload" href="/fonts/Manrope-300-700-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/SpaceMono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- 서체는 자가 호스팅(public/fonts, src/fonts.css). 글자 묶음별 조각 가운데 영문·숫자가 든 두 파일만 미리 받는다 -->
+    <link rel="preload" href="/fonts/IBMPlexSansKR-Medium-92.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSansKR-Regular-92.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
     <script>
-      // 첫 페인트 전에 테마 적용해 깜빡임 방지 (?theme= > 저장값 > 기본 dark)
+      // 첫 페인트 전에 테마 적용해 깜빡임 방지 (?theme= > 저장값 > 기본 light)
       try {
         var q = new URLSearchParams(location.search).get('theme')
-        document.documentElement.dataset.theme = q || localStorage.getItem('theme') || 'dark'
+        document.documentElement.dataset.theme = q || localStorage.getItem('theme') || 'light'
       } catch (e) {
-        document.documentElement.dataset.theme = 'dark'
+        document.documentElement.dataset.theme = 'light'
       }
     </script>
     <script type="module" src="/src/main.ts"></script>

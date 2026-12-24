@@ -13,10 +13,15 @@
   --faint: #56565c;
   --line: #232327;
   --gold: #e6c84d;
+  --sun: #3a341a; /* 첫 화면의 원 — 위에 글자가 놓이는 면 색 */
+  --fill: #e6c84d; /* 버튼처럼 칠해서 쓰는 강조색과 그 위의 글자색 */
+  --on-fill: #17161b;
+  --rule: color-mix(in srgb, var(--text) 38%, transparent); /* 구획을 나누는 굵은 괘선 */
 
-  --sans: 'Manrope', 'Pretendard Std', ui-sans-serif, system-ui, -apple-system, 'Apple SD Gothic Neo',
-    'Noto Sans KR', sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
+  --sans: 'IBM Plex Sans KR', ui-sans-serif, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+  /* 고정폭 서체에는 한글이 없어, 섞여 나오는 한글은 본문 서체로 그린다 */
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', ui-monospace, monospace;
 
   --nav-bg: rgba(10, 10, 11, 0.72);
 
@@ -31,6 +36,9 @@
   --faint: #9a98a0;
   --line: #dcd8cd;
   --gold: #9a7400;
+  --sun: #f2d43d;
+  --fill: #f2d43d;
+  --rule: var(--text);
   --nav-bg: rgba(244, 242, 234, 0.82);
 
   color-scheme: light;
@@ -116,6 +124,15 @@ main {
   overflow-wrap: anywhere;
 }
 
+/* ---------- 공용: 큰 제목 — 첫 화면의 PORTFOLIO 와 같은 결 ---------- */
+.display {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(3rem, 11vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
 /* ---------- 공용 라벨 ---------- */
 .eyebrow {
   font-family: var(--mono);
@@ -164,8 +181,7 @@ main {
     transform: none;
     transition: none;
   }
-  .badge__ring,
-  .mouse span {
+  .badge__ring {
     animation: none !important;
   }
   html {
