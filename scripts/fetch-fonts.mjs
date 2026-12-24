@@ -1,61 +1,96 @@
-// Google Fonts 에서 사이트가 쓰는 서체의 latin 서브셋 woff2 를, jsDelivr 에서 한글 서체를 받아
+// 사이트가 쓰는 서체(IBM Plex Sans KR · IBM Plex Mono)를 IBM 공식 배포 패키지에서 받아
 // public/fonts/ 에 두고 src/fonts.css 에 @font-face 를 생성한다. 폰트 파일은 저장소에 들어가므로
 // 보통 다시 돌릴 일은 없다.
 // 사용: node scripts/fetch-fonts.mjs
-import { mkdirSync, writeFileSync } from 'node:fs'
+//
+// 공식 패키지는 서체를 글자 묶음별 조각(woff2 + unicode-range)으로도 배포한다. 그 조각을 고치지 않고
+// 그대로 싣는다 — OFL 의 예약 서체명("Plex") 조건 때문에 직접 서브셋하지 않는다.
+// 브라우저는 화면에 나온 글자가 든 조각만 받는다.
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const FAMILIES = 'family=Manrope:wght@300..700&family=Space+Mono:wght@400;700'
-const SUBSETS = ['latin', 'latin-ext']
+const CDN = 'https://cdn.jsdelivr.net/npm'
+const SOURCES = [
+  {
+    family: 'IBM Plex Sans KR',
+    pkg: '@ibm/plex-sans-kr@1.1.0',
+    dir: 'fonts/split/woff2/hinted',
+    // 굵기는 셋만 싣는다. 300 은 400 으로, 700 은 600 으로 그려진다
+    styles: { Regular: 400, Medium: 500, SemiBold: 600 },
+    // 한글은 KS X 1001 상용 2,350자가 든 조각만 싣는다. 그 밖의 드문 글자는 시스템 서체로 그려지므로,
+    // 콘텐츠에 드문 글자를 넣었다면 사이트에서 확인한다
+    keep: (cps) => cps.some((c) => WANTED.has(c)),
+  },
+  {
+    family: 'IBM Plex Mono',
+    pkg: '@ibm/plex-mono@2.5.0',
+    dir: 'fonts/split/woff2',
+    styles: { Regular: 400, Medium: 500 },
+    keep: (_cps, file) => /-(Latin1|Latin2|Pi)\.woff2$/.test(file),
+  },
+]
 
-// 한글은 Pretendard Std(KS X 1001 상용 한글 2,350자) 가변 서체 — Manrope 에 한글이 없다.
-// 공식 배포 파일을 고치지 않고 그대로 싣는다(OFL 의 예약 서체명 조건 때문에 직접 서브셋하지 않는다).
-// 표에 없는 글자는 시스템 서체로 그려지므로, 콘텐츠에 드문 글자를 넣었다면 사이트에서 확인한다.
-// unicode-range 를 한글로 좁혀 두면 한글이 없는 영문 화면은 이 파일을 받지 않는다.
-const PRETENDARD = {
-  version: '1.3.9',
-  file: 'PretendardStdVariable.woff2',
-  range: 'U+1100-11FF, U+3130-318F, U+AC00-D7A3',
+// 싣기로 한 글자: 라틴·문장부호·화살표·CJK 기호 + KS X 1001 한글
+const WANTED = new Set()
+for (const [a, b] of [[0x20, 0x17f], [0x2000, 0x206f], [0x2190, 0x21ff], [0x2200, 0x22ff], [0x3000, 0x303f]])
+  for (let c = a; c <= b; c++) WANTED.add(c)
+const eucKr = new TextDecoder('euc-kr')
+for (let hi = 0xb0; hi <= 0xc8; hi++)
+  for (let lo = 0xa1; lo <= 0xfe; lo++) WANTED.add(eucKr.decode(Uint8Array.of(hi, lo)).codePointAt(0))
+
+// 'U+AC00-AC0F, U+AC11' → 코드포인트 배열
+function expand(range) {
+  const out = []
+  for (const part of range.split(',')) {
+    const [a, b = a] = part.trim().replace(/^U\+/i, '').split('-').map((h) => parseInt(h, 16))
+    for (let c = a; c <= b; c++) out.push(c)
+  }
+  return out
 }
-const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' // woff2 + unicode-range 응답을 받기 위한 UA
+
+async function get(url, as = 'text') {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`${url} → ${res.status}`)
+  return as === 'text' ? res.text() : Buffer.from(await res.arrayBuffer())
+}
 
 const root = resolve(import.meta.dirname, '..')
 const outDir = resolve(root, 'public/fonts')
 mkdirSync(outDir, { recursive: true })
+for (const f of readdirSync(outDir)) rmSync(resolve(outDir, f)) // 지난 서체 파일이 남지 않게 비우고 시작
 
-const css = await (await fetch(`https://fonts.googleapis.com/css2?${FAMILIES}&display=swap`, { headers: { 'User-Agent': UA } })).text()
-
-// 블록: /* latin */ @font-face { ... }
-const blocks = [...css.matchAll(/\/\* (\S+) \*\/\s*@font-face \{([^}]+)\}/g)]
 let out = '/* 자가 호스팅 서체 — scripts/fetch-fonts.mjs 가 생성. 직접 고치지 않는다. */\n'
-let n = 0
-for (const [, subset, body] of blocks) {
-  if (!SUBSETS.includes(subset)) continue
-  const family = body.match(/font-family: '([^']+)'/)[1]
-  const weight = body.match(/font-weight: ([\d ]+)/)[1]
-  const url = body.match(/url\((https:[^)]+\.woff2)\)/)[1]
-  const range = body.match(/unicode-range: ([^;]+);/)[1]
-  const file = `${family.replace(/\s+/g, '')}-${weight.replace(' ', '-')}-${subset}.woff2`
-  const buf = Buffer.from(await (await fetch(url)).arrayBuffer())
-  writeFileSync(resolve(outDir, file), buf)
-  out += `@font-face {\n  font-family: '${family}';\n  font-style: normal;\n  font-weight: ${weight};\n  font-display: swap;\n  src: url('/fonts/${file}') format('woff2');\n  unicode-range: ${range};\n}\n`
-  n++
-  console.log(file, buf.length)
+let faces = 0
+let bytes = 0
+for (const { family, pkg, dir, styles, keep } of SOURCES) {
+  for (const [style, weight] of Object.entries(styles)) {
+    const base = `${CDN}/${pkg}/${dir}`
+    const css = await get(`${base}/${family.replace(/\s+/g, '')}-${style}.css`)
+    const jobs = []
+    for (const [, body] of css.matchAll(/@font-face\s*\{([^}]+)\}/g)) {
+      const file = body.match(/url\("?([^")]+\.woff2)"?\)/)[1]
+      const range = body.match(/unicode-range:\s*([^;}]+)/)[1].trim().replace(/\s+/g, ' ')
+      if (!keep(expand(range), file)) continue
+      jobs.push({ file, range })
+    }
+    // 조각이 많아 여러 개씩 받는다
+    for (let i = 0; i < jobs.length; i += 12) {
+      await Promise.all(
+        jobs.slice(i, i + 12).map(async ({ file }) => {
+          const buf = await get(`${base}/${file}`, 'buffer')
+          writeFileSync(resolve(outDir, file), buf)
+          bytes += buf.length
+        }),
+      )
+    }
+    for (const { file, range } of jobs)
+      out += `@font-face {\n  font-family: '${family}';\n  font-style: normal;\n  font-weight: ${weight};\n  font-display: swap;\n  src: url('/fonts/${file}') format('woff2');\n  unicode-range: ${range};\n}\n`
+    faces += jobs.length
+    console.log(`${family} ${weight}: ${jobs.length} files`)
+  }
 }
-const cdn = `https://cdn.jsdelivr.net/npm/pretendard-std@${PRETENDARD.version}/dist`
-for (const [url, file] of [
-  [`${cdn}/web/variable/woff2/${PRETENDARD.file}`, PRETENDARD.file],
-  [`${cdn}/LICENSE.txt`, 'LICENSE-Pretendard.txt'], // OFL — 서체 파일과 함께 배포해야 한다
-]) {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`${url} → ${res.status}`)
-  const buf = Buffer.from(await res.arrayBuffer())
-  writeFileSync(resolve(outDir, file), buf)
-  console.log(file, buf.length)
-}
-out += `@font-face {\n  font-family: 'Pretendard Std';\n  font-style: normal;\n  font-weight: 45 920;\n  font-display: swap;\n  src: url('/fonts/${PRETENDARD.file}') format('woff2-variations');\n  unicode-range: ${PRETENDARD.range};\n}\n`
-n++
+// OFL — 서체 파일과 함께 배포해야 한다(두 패키지의 라이선스 문서는 같다)
+writeFileSync(resolve(outDir, 'LICENSE-IBMPlex.txt'), await get(`${CDN}/${SOURCES[0].pkg}/LICENSE.txt`, 'buffer'))
 
 writeFileSync(resolve(root, 'src/fonts.css'), out)
-console.log(`${n} faces → public/fonts, src/fonts.css`)
+console.log(`${faces} faces · ${(bytes / 1024).toFixed(0)} KB → public/fonts, src/fonts.css`)

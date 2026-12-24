@@ -3,13 +3,14 @@
      글자와 수치는 여기서 고친다 — 수치의 근거는 경력 대장의 「개인 AI 작업 환경」 표이고, 그림에는 어림수로 쓴다. -->
 <meta charset="utf-8">
 <style>
-@font-face{font-family:Manrope;src:url(../../public/fonts/Manrope-300-700-latin.woff2);font-weight:300 700}
-@font-face{font-family:'Space Mono';src:url(../../public/fonts/SpaceMono-400-latin.woff2)}
 html,body{margin:0}
-svg{display:block;font-family:Manrope,'Apple SD Gothic Neo',sans-serif}
-.mono{font-family:'Space Mono',monospace}
+svg{display:block;font-family:'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
 </style>
 <body><script>
+// 사이트 서체를 그대로 쓴다 — src/fonts.css 의 경로(/fonts/)만 이 파일 기준 상대 경로로 바꿔 넣는다
+{const x=new XMLHttpRequest();x.open('GET','../../src/fonts.css',false);x.send()
+const st=document.createElement('style');st.textContent=x.responseText.replaceAll("url('/fonts/","url('../../public/fonts/");document.head.append(st)}
 const q=new URLSearchParams(location.search),d=q.get('d')||'1',en=q.get('lang')==='en',light=q.get('theme')==='light'
 // 사이트 색 토큰(src/index.css)과 맞춘다
 const C=light?{bg:'#ffffff',box:'#faf9f5',text:'#17161b',dim:'#57565e',stroke:'#cfcabd',gold:'#9a7400',onGold:'#ffffff'}

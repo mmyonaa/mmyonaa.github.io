@@ -80,7 +80,7 @@ async function copyEmail() {
       <span>© {{ profile.name }} 2026 · Based in {{ profile.location }}</span>
       <span class="contact__colophon">
         <span class="contact__colophon-label">{{ t.built }}</span>
-        Vue 3 · Vite · Manrope / Space Mono · GitHub Pages ·
+        Vue 3 · Vite · IBM Plex Sans KR / Mono · GitHub Pages ·
         <a :href="`${SITE_REPO}/releases/tag/v${version}`" target="_blank" rel="noreferrer">v{{ version }}</a>
         <template v-if="commit">
           · <a :href="`${SITE_REPO}/commit/${commit}`" target="_blank" rel="noreferrer"><code>{{ commit }}</code></a>

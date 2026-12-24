@@ -1,0 +1,275 @@
+.flow {
+  --flow-edge: color-mix(in srgb, var(--text) 20%, transparent);
+  --flow-fill: color-mix(in srgb, var(--text) 4%, var(--bg));
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--bg-2);
+  overflow: hidden;
+}
+
+.flow__head,
+.flow__tag,
+.flow__step,
+.flow__screen-label,
+.flow__this,
+.flow__node small {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.flow__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.flow__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow__lock {
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.flow__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* 좁은 화면에서는 그림을 줄이지 않고 이 칸 안에서 가로로 민다 */
+.flow__scroll {
+  overflow-x: auto;
+}
+
+.flow__canvas {
+  position: relative;
+  min-width: 640px;
+  container-type: inline-size;
+}
+
+.flow__edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flow__edges path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow__edge {
+  stroke: var(--flow-edge);
+  stroke-width: 1;
+}
+
+.flow__stream {
+  stroke: var(--gold);
+  stroke-width: 1;
+  stroke-dasharray: 3 13;
+  opacity: 0.5;
+}
+
+.is-playing .flow__stream {
+  animation: flow-stream 1.6s linear infinite;
+}
+
+@keyframes flow-stream {
+  to { stroke-dashoffset: -16; }
+}
+
+.flow__tag {
+  position: absolute;
+  font-size: clamp(8px, 1.15cqw, 10.5px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.flow__tag.is-gold {
+  color: var(--gold);
+}
+
+.flow__tag--middle {
+  transform: translateX(-50%);
+}
+
+.flow__tag--end {
+  transform: translateX(-100%);
+}
+
+.flow__node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+  padding: 0 1.2cqw;
+  border: 1px solid color-mix(in srgb, var(--text) 26%, transparent);
+  border-radius: 6px;
+  background: var(--flow-fill);
+  font-size: clamp(9.5px, 1.6cqw, 14px);
+  line-height: 1.15;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.flow__node b {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.flow__node small {
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.flow__node.is-dashed {
+  border-style: dashed;
+}
+
+.flow__node.is-lit,
+.flow__node.is-current {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-2));
+}
+
+.flow__this {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.5em);
+  font-size: 0.68em;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.flow__screen {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--text) 26%, transparent);
+  border-radius: 6px;
+  background: var(--flow-fill);
+}
+
+.flow__screen-label {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.5em);
+  font-size: clamp(8px, 1.15cqw, 10.5px);
+  line-height: 1;
+  color: var(--dim);
+}
+
+.flow__screen-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  height: 2.4cqw;
+  padding: 0 1cqw;
+}
+
+.flow__screen-bar i {
+  width: 0.6cqw;
+  height: 0.6cqw;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 26%, transparent);
+}
+
+.flow__screen img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0 0 5px 5px;
+}
+
+.flow__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flow__cap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.flow__steps {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+}
+
+.flow__steps i {
+  flex: 1 0 0;
+  height: 2px;
+  background: var(--line);
+  transition: background-color 0.25s ease;
+}
+
+.flow__steps i.is-on {
+  background: var(--gold);
+}
+
+.flow__step {
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+/* 두 줄까지 자리를 잡아 둔다 — 단계가 바뀔 때 칸 높이가 흔들리지 않게 */
+.flow__text {
+  min-height: 3em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .flow__cap {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .flow__text {
+    min-height: 4.5em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__node,
+  .flow__steps i {
+    transition: none;
+  }
+}

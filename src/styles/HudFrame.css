@@ -1,0 +1,96 @@
+.hud {
+  --hud-line: color-mix(in srgb, var(--text) 12%, transparent);
+  --hud-mark: color-mix(in srgb, var(--text) 50%, transparent);
+  --hud-side: 20px; /* 세로 괘선이 화면 가장자리에서 떨어진 거리 */
+  --hud-foot: 40px; /* 아래 판독값 띠의 높이 */
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hud--on {
+  opacity: 1;
+}
+
+.hud__v,
+.hud__h {
+  position: absolute;
+  background: var(--hud-line);
+}
+
+.hud__v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.hud__v--l {
+  left: var(--hud-side);
+}
+
+.hud__v--r {
+  right: var(--hud-side);
+}
+
+.hud__h {
+  left: 0;
+  right: 0;
+  bottom: var(--hud-foot);
+  height: 1px;
+}
+
+/* 괘선이 만나는 자리의 십자선 */
+.hud__x {
+  position: absolute;
+  bottom: var(--hud-foot);
+  width: 15px;
+  height: 15px;
+  margin: 0 -7px -7px;
+  background:
+    linear-gradient(var(--hud-mark), var(--hud-mark)) center / 100% 1px no-repeat,
+    linear-gradient(var(--hud-mark), var(--hud-mark)) center / 1px 100% no-repeat;
+}
+
+.hud__x--l {
+  left: var(--hud-side);
+}
+
+.hud__x--r {
+  right: var(--hud-side);
+}
+
+/* 판독값 띠 — 본문이 그 아래로 지나가도 글자가 겹쳐 보이지 않게 바탕을 깐다 */
+.hud__read {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hud-foot);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  transition: background 0.4s ease;
+}
+
+@media (max-width: 1023px) {
+  .hud {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud {
+    transition: none;
+  }
+}

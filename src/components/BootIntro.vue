@@ -2,6 +2,7 @@
 // 첫 로드 시 짧은 터미널 부팅 시퀀스 → 페이드아웃. 클릭/키로 스킵 가능.
 // 세션당 1회(sessionStorage), prefers-reduced-motion 이면 표시하지 않음.
 import { onMounted, onUnmounted, ref } from 'vue'
+import { bootDone } from '../landing'
 
 const lines = [
   '> initializing portfolio…',
@@ -24,6 +25,7 @@ const already = (() => {
 
 // 이미 부팅했거나 모션 최소화면 즉시 숨김(깜빡임 방지)
 const done = ref(already || reduced)
+if (done.value) bootDone.value = true
 let skipped = false
 
 function wait(ms: number) {
@@ -32,6 +34,7 @@ function wait(ms: number) {
 
 function finish() {
   done.value = true
+  bootDone.value = true
   try {
     sessionStorage.setItem('booted', '1')
   } catch {

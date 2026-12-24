@@ -4,7 +4,7 @@ export type Theme = 'light' | 'dark'
 
 function initial(): Theme {
   const t = document.documentElement.dataset.theme
-  return t === 'light' || t === 'dark' ? t : 'dark'
+  return t === 'light' || t === 'dark' ? t : 'light'
 }
 
 export const theme = ref<Theme>(initial())

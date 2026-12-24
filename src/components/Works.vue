@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { ComponentPublicInstance } from 'vue'
+import { flows } from '../content/flows'
 import { systemMaps } from '../content/shared'
 import { featuredProjects, projects } from '../data'
 import { locale } from '../i18n'
 import { tints } from '../tints'
 import { splitTitle } from '../title'
+import FlowDiagram from './FlowDiagram.vue'
 import ImageSlider from './ImageSlider.vue'
 import SystemGraph from './SystemGraph.vue'
 
@@ -38,10 +40,12 @@ onBeforeUnmount(() => observer?.disconnect())
 
 const total = computed(() => featuredProjects.value.length)
 const allCount = computed(() => projects.value.length)
-const dotTop = computed(() => (total.value > 1 ? (active.value / (total.value - 1)) * 100 : 0))
-const activeProject = computed(() => featuredProjects.value[active.value])
 
-const activeTitle = computed(() => splitTitle(activeProject.value.title))
+// 왼쪽 목록의 줄을 누르면 그 프로젝트의 패널로 간다
+function goPanel(i: number) {
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  panels.value[i]?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' })
+}
 // 마지막 패널 뒤에 남은 수를 보여 줘, 랜딩의 몇 개가 전부로 읽히지 않게 한다
 const moreCount = computed(() => allCount.value - total.value)
 const t = computed(() =>
@@ -55,26 +59,30 @@ const t = computed(() =>
   <section id="works" class="works">
     <div class="works__head reveal">
       <span class="eyebrow">( Selected )</span>
-      <h2 class="works__title">Works</h2>
+      <h2 class="works__title display">Works</h2>
       <a class="works__all" href="#/archive">{{ t.all }} <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="works__body">
+      <!-- 왼쪽 목록: 보고 있는 프로젝트만 펼치고 나머지는 흐리게 둔다 -->
       <aside class="rail">
         <div class="rail__sticky">
-          <div class="rail__line">
-            <span class="rail__dot" :style="{ top: dotTop + '%' }" />
-          </div>
-          <span class="rail__count">
-            {{ String(active + 1).padStart(2, '0') }} <i>/ {{ String(total).padStart(2, '0') }}</i>
-          </span>
-          <div :key="active" class="rail__active">
-            <a class="rail__name" :href="`#/project/${activeProject.slug}`">
-              <span class="rail__name-main">{{ activeTitle.main }}</span>
-              <span v-if="activeTitle.sub" class="rail__name-sub">{{ activeTitle.sub }}</span>
-            </a>
-            <span class="rail__period">{{ activeProject.period }}</span>
-          </div>
+          <span class="eyebrow">Works — {{ String(total).padStart(2, '0') }}</span>
+          <ol class="rail__list">
+            <li v-for="(p, i) in featuredProjects" :key="p.slug" :class="['rail__item', { 'is-active': i === active }]">
+              <button type="button" class="rail__head" :aria-current="i === active ? 'true' : undefined" @click="goPanel(i)">
+                <small>{{ String(i + 1).padStart(2, '0') }}</small>
+                <span>{{ splitTitle(p.title).main }}</span>
+              </button>
+              <div class="rail__body">
+                <div :inert="i !== active">
+                  <p v-if="splitTitle(p.title).sub" class="rail__sub">{{ splitTitle(p.title).sub }}</p>
+                  <span class="rail__period">{{ p.period }}</span>
+                  <a class="rail__link" :href="`#/project/${p.slug}`">View project <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </li>
+          </ol>
         </div>
       </aside>
 
@@ -92,8 +100,12 @@ const t = computed(() =>
             <span class="panel__title-main">{{ splitTitle(p.title).main }}</span>
             <span v-if="splitTitle(p.title).sub" class="panel__title-sub">{{ splitTitle(p.title).sub }}</span>
           </a>
+          <!-- 구성도가 있는 프로젝트는 구성도가 대표 그림이다. 공개할 수 있는 화면은 그 안의 창틀에 한 장 넣는다 -->
+          <a v-if="flows[p.slug]" class="panel__flow" :href="`#/project/${p.slug}`" :aria-label="p.title">
+            <FlowDiagram :spec="flows[p.slug]" :active="i === active" :image="p.images?.[0]" :locked="!!p.mediaNote" />
+          </a>
           <ImageSlider
-            v-if="p.images?.length"
+            v-else-if="p.images?.length"
             class="panel__slider"
             :images="p.images.slice(0, 1)"
             :alt="p.title"

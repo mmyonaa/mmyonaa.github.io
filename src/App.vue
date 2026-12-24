@@ -5,6 +5,7 @@ import CursorFollower from './components/CursorFollower.vue'
 import Lightbox from './components/Lightbox.vue'
 import CommandPalette from './components/CommandPalette.vue'
 import BootIntro from './components/BootIntro.vue'
+import HudFrame from './components/HudFrame.vue'
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
@@ -158,6 +159,7 @@ onUnmounted(() => {
   <Lightbox />
   <CommandPalette />
   <BootIntro />
+  <HudFrame />
   <!-- 모든 페이지가 같은 헤더를 쓴다. 메뉴 한 칸인 페이지(About · 전체 프로젝트)는 현재 위치를 표시한다 -->
   <Navbar :current="navCurrent" />
   <main id="main" tabindex="-1">
@@ -166,8 +168,8 @@ onUnmounted(() => {
     <Archive v-else-if="isArchive" @vue:mounted="onSubpageMounted" />
     <template v-else>
       <Hero />
-      <About />
       <Works />
+      <About />
       <Contact />
     </template>
   </main>

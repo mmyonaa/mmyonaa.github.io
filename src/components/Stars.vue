@@ -2,7 +2,9 @@
 // 커서 반응형 별자리 — 결정적(deterministic) 위치의 별들을 캔버스에 그리고,
 // 커서 근처 별들을 얇은 선으로 연결(constellation) + 미세 패럴럭스.
 // prefers-reduced-motion 이면 반짝임·선·패럴럭스 없이 정적으로만 표시.
-import { onMounted, onUnmounted, ref } from 'vue'
+// 밝은 테마는 맨 바탕이라 그리지 않는다(Stars.css 가 숨기고, 여기서는 루프를 세운다).
+import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { theme } from '../theme'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 
@@ -50,12 +52,7 @@ onMounted(() => {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
   }
 
-  function palette() {
-    const light = document.documentElement.dataset.theme === 'light'
-    return light
-      ? { star: '154,116,0', line: '154,116,0' }
-      : { star: '255,255,255', line: '230,200,77' }
-  }
+  const palette = () => ({ star: '255,255,255', line: '230,200,77' })
 
   function frame(t: number) {
     const time = t / 1000
@@ -108,13 +105,15 @@ onMounted(() => {
     }
 
     // 모션 최소화면 정적인 한 장으로 끝낸다 — 루프를 돌 이유가 없다
-    if (!reduced && !document.hidden) raf = requestAnimationFrame(frame)
+    if (!reduced && !document.hidden && theme.value === 'dark') raf = requestAnimationFrame(frame)
   }
 
+  // 탭이 다시 보이거나 어두운 테마로 돌아오면 이어서 그린다
   function onVisibility() {
     cancelAnimationFrame(raf)
-    if (!document.hidden) raf = requestAnimationFrame(frame)
+    if (!document.hidden && theme.value === 'dark') raf = requestAnimationFrame(frame)
   }
+  const stopWatch = watch(theme, onVisibility)
 
   function onMove(e: PointerEvent) {
     mouse.x = e.clientX
@@ -127,7 +126,7 @@ onMounted(() => {
 
   function onResize() {
     resize()
-    if (reduced) frame(0) // 정적 모드는 크기가 바뀔 때만 다시 그린다
+    if (reduced && theme.value === 'dark') frame(0) // 정적 모드는 크기가 바뀔 때만 다시 그린다
   }
 
   resize()
@@ -135,10 +134,11 @@ onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true })
   window.addEventListener('pointerleave', onLeave)
   document.addEventListener('visibilitychange', onVisibility)
-  raf = requestAnimationFrame(frame)
+  onVisibility()
 
   cleanup = () => {
     cancelAnimationFrame(raf)
+    stopWatch()
     window.removeEventListener('resize', onResize)
     window.removeEventListener('pointermove', onMove)
     window.removeEventListener('pointerleave', onLeave)

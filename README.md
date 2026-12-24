@@ -19,7 +19,7 @@ Vue 3 + TypeScript + Vite로 만든 개인 포트폴리오. 다크/라이트 테
 - **스크롤 모션** — 등장(reveal) 애니메이션, Works 타임라인 스크럽 (외부 라이브러리 없이 IntersectionObserver + CSS)
 - **반응형** + `prefers-reduced-motion` 대응 — 좁은 화면은 메뉴 버튼, 모션 최소화면 자동 넘김·별자리 루프도 멈춤
 - **접근성 기본기** — 본문 바로가기, 전역 `:focus-visible`, 라이트박스·커맨드 팔레트는 `<dialog>`(포커스 가두기·ESC·복귀), 확대 이미지는 버튼
-- **자가 호스팅 서체** — Manrope(가변)·Space Mono latin 서브셋을 `public/fonts/` 에 두고 첫 화면 두 파일은 preload
+- **자가 호스팅 서체** — IBM Plex Sans KR·IBM Plex Mono 의 공식 조각 배포 파일(글자 묶음별 woff2)을 `public/fonts/` 에 두고, 영문·숫자가 든 두 파일은 preload
 - **콜로폰·이메일 복사·llms.txt** — 푸터에 스택·버전·커밋 해시, 이메일 옆 복사 버튼, `/llms.txt` 로 구조화 소개(빌드 때 영문 콘텐츠에서 생성 — `src/llms.ts`)
 - **콘텐츠 분리** — 모든 텍스트·프로젝트·연락처를 [`src/content/`](src/content) 한 곳에서 언어별로 관리
 
