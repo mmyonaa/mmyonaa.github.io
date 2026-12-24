@@ -6,10 +6,11 @@ Vue 3 + TypeScript + Vite로 만든 개인 포트폴리오. 다크/라이트 테
 
 ## ✨ 특징
 
-- **다크 미니멀 디자인** — 골드 액센트, 거대 타이포그래피
+- **밝은 편집 디자인** — 큰 타이포그래피, 굵은 괘선으로 나눈 구획, 노란 원 강조. 다크 테마도 같은 구조로 볼 수 있다
+- **움직이는 구성도** — 화면을 공개할 수 없는 프로젝트는 Works 에서 데이터가 흐르는 구성도로 보여 준다(`FlowDiagram`, 정의는 `src/content/flows.ts`)
 - **추천 프로젝트 + 아카이브** — 랜딩에는 앞의 5개(`featuredCount`)만, 전체 15개는 `#/archive` 표(연도·팀/역할·기술·링크)
 - **⌘K 커맨드 팔레트** — 프로젝트 점프·섹션 이동·테마/언어 토글을 키보드로 (Mac `⌘K` / 그 외 `Ctrl K` 자동 표시)
-- **커서 반응형 별자리** — 커서 근처 별들이 얇은 선으로 연결되는 constellation 배경(캔버스, 라이트=골드 점)
+- **커서 반응형 별자리** — 커서 근처 별들이 얇은 선으로 연결되는 constellation 배경(캔버스, 다크 테마에서만 그린다)
 - **터미널 부팅 인트로** — 첫 로드 시 mono 타이핑 시퀀스 (세션당 1회, 클릭/키로 스킵)
 - **다크 / 라이트 테마 토글** — 선택값을 `localStorage`에 저장, 첫 페인트 전 적용으로 깜빡임 없음
 - **한 / 영 다국어(i18n)** — 라이브러리 없이 반응형 로케일 전환, 선택값 `localStorage` 저장
@@ -72,7 +73,7 @@ portfolio/
 │  │  └─ projects/           #   프로젝트 텍스트 — <slug>.ts 안에 ko·en 나란히 (+ index.ts 집계)
 │  ├─ components/            # Navbar·Hero·About(Detail)·Works·Archive·Contact·ProjectDetail
 │  │                         # ImageSlider·Lightbox·CommandPalette·BootIntro·SystemGraph
-│  │                         # ThemeToggle·LanguageToggle·CursorFollower·Stars
+│  │                         # ThemeToggle·LanguageToggle·CursorFollower·Stars·HudFrame·FlowDiagram
 │  └─ styles/                # 컴포넌트별 추출 CSS
 ├─ public/projects/          # 프로젝트 스크린샷·아키텍처 다이어그램(webp)
 ├─ public/fonts/             # 서체 woff2
@@ -101,7 +102,7 @@ portfolio/
 
 ## 🌗 테마 · 🌐 다국어
 
-- **테마**: 기본은 다크. 우상단 토글로 전환하며 값은 `localStorage`에 저장됩니다. `index.html`의 인라인 스크립트가 첫 페인트 전에 테마를 적용해 깜빡임을 막고, `?theme=light` 쿼리로도 강제할 수 있습니다.
+- **테마**: 기본은 라이트. 우상단 토글로 전환하며 값은 `localStorage`에 저장됩니다. `index.html`의 인라인 스크립트가 첫 페인트 전에 테마를 적용해 깜빡임을 막고, `?theme=light` 쿼리로도 강제할 수 있습니다.
 - **언어**: 한국어/영어 토글([`src/i18n.ts`](src/i18n.ts)). 콘텐츠는 [`src/content/ko.ts`](src/content/ko.ts)·[`src/content/en.ts`](src/content/en.ts)에서 로케일별로 제공되며, 선택값은 `localStorage`에 저장됩니다. 다이어그램도 `-light` / `-en` 변형을 자동 선택합니다.
 
 ## 📦 배포
